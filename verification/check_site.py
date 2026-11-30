@@ -61,10 +61,12 @@ check("og:url が canonical と同じ", og == [URL], repr(og))
 DESIGN_PAGES = ["design-legal.html", "design-legal.ja.html"]
 # 2026-11-25 から、サイトに無い所在に Vercel が返す頁（404.html）も配る。索引に載せない頁なので、sitemap には入れない。
 NOT_FOUND = "404.html"
-check("sitemap.xml の loc が、トップの canonical と、デザインの扱いの頁の二つだけ",
-      re.findall(r"<loc>([^<]+)</loc>", sitemap) == [URL] + [URL + n for n in DESIGN_PAGES])
+# 2026-11-30 から、利用・免責・個人情報の頁を二つ（英語と日本語）配る。
+LEGAL_PAGES = ["legal.html", "legal.ja.html"]
+check("sitemap.xml の loc が、トップの canonical と、デザインの扱いの頁の二つと、利用・免責・個人情報の頁の二つだけ",
+      re.findall(r"<loc>([^<]+)</loc>", sitemap) == [URL] + [URL + n for n in DESIGN_PAGES + LEGAL_PAGES])
 check("site/ の頁（.html）が、404.html のほかはどれも sitemap.xml にあり、404.html は sitemap に無い",
-      sorted(f for f in os.listdir(SITE) if f.endswith(".html")) == sorted(["index.html"] + DESIGN_PAGES + [NOT_FOUND])
+      sorted(f for f in os.listdir(SITE) if f.endswith(".html")) == sorted(["index.html"] + DESIGN_PAGES + LEGAL_PAGES + [NOT_FOUND])
       and "404" not in sitemap)
 check("robots.txt が sitemap.xml を指す",
       ("Sitemap: " + URL + "sitemap.xml") in robots)
@@ -313,7 +315,7 @@ foot = foot.group(1) if foot else ""
 check("頁の下の欄が、運営者の名とライセンスを書いている", "© 2026 Takuya Nemoto" in foot and "CC BY 4.0" in foot)
 check("研究の系列のサイトは、創作の系列へつながない（site/ の頁のどれも）",
       all(re.search(r"nusquama|ヌスクァマ|無何有|騎士王国", read(n), re.I) is None
-          for n in ["index.html"] + DESIGN_PAGES + [NOT_FOUND]))
+          for n in ["index.html"] + DESIGN_PAGES + LEGAL_PAGES + [NOT_FOUND]))
 
 print("\n13. デザインに関する法的な扱いの頁（design-legal.html・design-legal.ja.html）")
 # 2026-11-22。サイトの見た目の部品（ロゴ・画像・図・配色・配置・書体・外の素材）について、作り手と出所、
@@ -716,7 +718,7 @@ wb_read = re.search(r"^          READ = \[\n((?:              \"[^\"]+\",\n)+)  
 wb_read = re.findall(r'"([^"]+)"', wb_read.group(1)) if wb_read else []
 check("全文を読んだ頁（READ）が、sitemap.xml の頁とちょうど同じ（読んでいない頁は頼まない）",
       wb_read == re.findall(r"<loc>([^<]+)</loc>", sitemap), repr(wb_read))
-pdf_links = [n for n in ["index.html"] + DESIGN_PAGES if re.search(r'href="[^"]*\.pdf(?:[#?][^"]*)?"', read(n), re.I)]
+pdf_links = [n for n in ["index.html"] + DESIGN_PAGES + LEGAL_PAGES if re.search(r'href="[^"]*\.pdf(?:[#?][^"]*)?"', read(n), re.I)]
 check("サイトの頁が PDF を張っていない（張れば、Wayback に頼むかを読んで決め直す）", not pdf_links, ", ".join(pdf_links))
 
 # 2026-11-25。サイトに無い所在には、Vercel が site/404.html を状態 404 で返す（設定は置かない。Vercel の決まり）。
@@ -785,6 +787,208 @@ check("404.html の頁の下の欄が、運営者の名と CC BY 4.0 を書く",
       nfoot is not None and "© 2026 Takuya Nemoto · CC BY 4.0" in nfoot.group(1))
 check("vercel.json が 404 の頁を経路で指さない（Vercel の決まりで、根の 404.html を返す）",
       "404" not in read("vercel.json") and "routes" not in vcfg and "rewrites" not in vcfg)
+
+# 2026-11-30。利用・免責・個人情報の頁を、英語（legal.html）と日本語（legal.ja.html）で置いた。どちらも手で置いた頁で、生成物ではない。
+# 運営者の免責事項（cpsbvbng26-dotcom の DISCLAIMER.md）をこのサイトに当てはめ、責任・再利用・個人情報・広告・日本の外・準拠法と裁判所・SNS・
+# 言語モデルを書く。約束の文と、頁が名乗る事実（Cookie を書かない・どこにも接続しない・ローカルストレージの鍵・参照元を送らない）を、ここで固める。
+# 条の文は verification/legal-statutes.json にある。cpsbvbng26-dotcom のコミット 2660d934 の verification/statutes.json の「条文」から
+# 一字一句そのまま写したもの。SHA-256 は、写しの出所が記した値をここにも固めておく（二か所で持つ）。記憶から書かない。
+print("\n18. 利用・免責・個人情報の頁（legal.html・legal.ja.html）")
+LEGAL_SOURCE_COMMIT = "2660d934d247c83d0d36c6b7db24d05a8117397b"
+LEGAL_SHA = {
+    "消費者契約法 第8条": "e448b8aeb7b5a1e82040051acc71a04a083dfd3ff1b40fa48183e7b250cf1820",
+    "消費者契約法 第10条": "6f5fe99fd6dbb784e161b4ba0161b34dbb498a624c3205f7eed444f029970c51",
+    "著作権法 第13条": "1ab0df8c056c46acb67ede3b8d3c7497631a8406cb4a775f4d9eee9aa6d16ce5",
+    "個人情報保護法 第2条": "dbb929584c0cc1037622a578c68615157e3e46dbc821526be1381d2de3a6e660",
+    "景品表示法 第5条": "b92deb21db663911d5107867a0c058089c2c6eb82b35c57e9b6bd618ed2643f9",
+    "民事訴訟法 第11条": "b9967be9f0ed5984dc85ca051417756c44f58da96d9a00ef45b80526d0b75fb5",
+}
+# 引くところの数。第 8 条は第 1 項と第 3 項の二か所、ほかは一か所ずつ。切り出しは四か所（第 8 条の二つ、第 2 条第 1 項、第 13 条第一号）。
+LEGAL_QUOTES = {"消費者契約法 第8条": 2, "消費者契約法 第10条": 1, "著作権法 第13条": 1, "個人情報保護法 第2条": 1,
+                "景品表示法 第5条": 1, "民事訴訟法 第11条": 1}
+LEGAL_EXCERPTS = 4
+LEGAL_UPDATED = "2026-11-30"
+LEGAL_SECTIONS = ["about", "status", "liability", "reuse", "privacy", "ads", "abroad", "law", "sns", "llm", "changes", "articles"]
+# SNS の断り。2026-11-30 に利用者が求めた（「SNS はルーズであることも明記して」「SNS だけはね」）。文は節の中にこの順で、一文ずつ段落に置く。
+SNS = {
+    "ja": ["SNS だけは、緩く運用しています。",
+           "運営者の SNS の投稿は、このサイトの規程と検査の対象の外にあり、このサイトほど厳密には確かめていません。",
+           "SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。",
+           "SNS の投稿は、このサイトの規程や約束の一部ではありません。",
+           "緩いのは確かめの厳密さのことで、法令は SNS でも守ります。"],
+    "en": ["Only social media is run loosely.",
+           "The operator’s social media posts are outside this site’s policies and checks, and are not verified as strictly as this site.",
+           "Where a social media post and this site differ, this site prevails.",
+           "Social media posts form no part of this site’s terms or commitments.",
+           "The looseness concerns only how strictly posts are checked; the law is observed on social media too."],
+}
+# SNS の節には、どの SNS の名も、リンクも置かない（どの場かを書けば、その場の規約の話になる）。
+SNS_NAMES = r"\bX\b|Twitter|Bluesky|Mastodon|Threads|Facebook|Instagram|YouTube|TikTok|LinkedIn|ツイッター|インスタ"
+# 頁が固める約束の文。一字一句そのまま、どれも段落の中にあること。
+LEGAL_MUST = {
+    "ja": ["この頁は、契約ではありません。",
+           "サイトを読むことや使うことを、何かへの同意とはみなしません。",
+           "二つが食い違うときは、DISCLAIMER.md が正です。",
+           "元の論文はプレプリントで、ノートはリポジトリの文書です。どれも査読を受けていません。",
+           "公開した論文は凍結しています。運営者は、公開した PDF を改変しません。訂正はノートに入れます。",
+           "サイトのどの記載も、投資・事業・政策・法律・医療その他の判断についての助言ではありません。",
+           "この節は、運営者が約束しないことを示すものです。責任を免除する条項ではありません。",
+           "運営者は、サイトから生じた損害について、民法と消費者契約法その他の法令の定めるとおり責任を負います。",
+           "この頁は、その責任を免除するものでも、制限するものでもありません。",
+           "運営者は、消費者契約法第 8 条第 1 項が無効とする条項を置きません。",
+           "運営者は、軽過失に限って責任の一部を免除する条項も置きません。",
+           "頁のコードは Cookie を書きません。",
+           "そのため、運営者は、頁を通して個人情報を受け取りません。",
+           "サイトには、広告も、アフィリエイトのリンクも、依頼を受けて書いた記載もありません。",
+           "運営者は、ほかの国の法令に照らしてサイトを確かめておらず、どの国の法令に適うとも名乗りません。",
+           "この頁は、裁判所を定めません。",
+           "この頁は契約ではないので、その合意にはなりません。運営者は、そうした合意があるとは名乗りません。",
+           "Claude は著者ではありません。"],
+    "en": ["This page is not a contract.",
+           "Reading or using the site is not taken as agreement to anything.",
+           "Where the two differ, the Japanese DISCLAIMER.md prevails.",
+           "The papers behind it are preprints, and the note is a document in the repository. None of them has been peer-reviewed.",
+           "A posted paper is frozen. The operator does not alter a posted PDF. Corrections go into the note.",
+           "Nothing on the site is advice on investment, business, policy, law, medicine or any other decision.",
+           "This section states what the operator does not promise. It is not a clause that exempts the operator from liability.",
+           "The operator is liable for loss arising from the site as the Civil Code, the Consumer Contract Act and other laws provide.",
+           "This page neither excludes nor limits that liability.",
+           "The operator places no clause that Article 8(1) of the Consumer Contract Act makes void.",
+           "The operator also places no clause that exempts it in part from liability for slight negligence.",
+           "The pages’ code writes no cookies, and the host settings in this repository (<code>vercel.json</code>) add none.",
+           "The operator therefore receives no personal information through the pages.",
+           "The site carries no advertising, no affiliate links and no sponsored content.",
+           "The operator has not checked the site against the law of any other country, and does not claim that it complies with any.",
+           "This page names no court.",
+           "This page is not a contract, so it cannot be such an agreement. The operator does not claim one.",
+           "Claude is not an author."],
+}
+THEME_KEY = "researcher-profile-theme"
+
+try:
+    lstat = json.loads(io.open(os.path.join(ROOT, "verification", "legal-statutes.json"), encoding="utf-8").read())
+except (IOError, ValueError):
+    lstat = {}
+larts = lstat.get("articles", {})
+lsrc = lstat.get("source", {})
+check("条の写しの出所が、固めたコミットと写した日を名乗る",
+      lsrc.get("commit") == LEGAL_SOURCE_COMMIT and lsrc.get("copied") == "2026-11-30"
+      and lsrc.get("repository") == "cpsbvbng26-dotcom/cpsbvbng26-dotcom" and lsrc.get("path") == "verification/statutes.json")
+check("条の写しが、固めた %d の条をちょうど持つ" % len(LEGAL_SHA), sorted(larts) == sorted(LEGAL_SHA),
+      ", ".join(sorted(set(larts) ^ set(LEGAL_SHA))))
+lbad = [k for k in LEGAL_SHA if k not in larts
+        or hashlib.sha256(larts[k].get("text", "").encode("utf-8")).hexdigest() != LEGAL_SHA[k]
+        or larts[k].get("sha256") != LEGAL_SHA[k]]
+check("写しの条の文が、どれも固めた SHA-256 と合う", not lbad, ", ".join(lbad))
+# 兄弟の cpsbvbng26-dotcom があれば、その正本の今の文とも合うこと（無ければ数えない）。
+CPS_STATUTES = os.path.join(os.path.dirname(ROOT), "cpsbvbng26-dotcom", "verification", "statutes.json")
+if os.path.isfile(CPS_STATUTES):
+    canon = json.loads(io.open(CPS_STATUTES, encoding="utf-8").read()).get("条文", {})
+    drift = [k for k in LEGAL_SHA if canon.get(k, {}).get("文") != larts.get(k, {}).get("text")
+             or canon.get(k, {}).get("e-Gov") != larts.get(k, {}).get("law_id")
+             or canon.get(k, {}).get("法令") != larts.get(k, {}).get("title")]
+    check("写しの条が、兄弟の cpsbvbng26-dotcom の正本（verification/statutes.json）の文・法令 ID・法令名と同じ", not drift, ", ".join(drift))
+
+design_style = re.findall(r"<style>(.*?)</style>", read(DESIGN_PAGES[0]), re.S)
+design_csp = re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', read(DESIGN_PAGES[0]))
+design_band = re.search(r'<svg class="gw-band".*?</svg>', read(DESIGN_PAGES[0]), re.S)
+index_csp = re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
+index_scripts = "\n".join(re.findall(r"<script>(.*?)</script>", html, re.S))
+check("トップの頁が、どこにも接続せず（connect-src 'none'）、Cookie を書かず、配色をローカルストレージの鍵 %s に残す" % THEME_KEY,
+      len(index_csp) == 1 and "connect-src 'none'" in index_csp[0] and "document.cookie" not in html
+      and ("var KEY = '%s';" % THEME_KEY) in index_scripts and "localStorage.setItem(KEY, v)" in index_scripts
+      and "sessionStorage" not in html and "sendBeacon" not in html and "fetch(" not in html and "XMLHttpRequest" not in html)
+check("ホストの設定（vercel.json）が、参照元を送らせず、Cookie を足さない",
+      hdr.get("Referrer-Policy") == ["no-referrer"] and "cookie" not in read("vercel.json").lower())
+gw_nav = re.search(r'<nav class="nav">(.*?)</nav>', html, re.S)
+gw_nav = re.findall(r'<a href="([^"]+)">([^<]+)</a>', gw_nav.group(1)) if gw_nav else []
+check("トップの頁のナビが、日本語への切り替えの直前に、この頁（./legal.html）を Legal の名で指す",
+      len(gw_nav) >= 2 and gw_nav[-2] == ("./legal.html", "Legal"), repr(gw_nav[-2:]))
+
+for name in LEGAL_PAGES:
+    lang = "ja" if name.endswith(".ja.html") else "en"
+    page = read(name)
+    tag = "%s：" % name
+    other = "legal.html" if lang == "ja" else "legal.ja.html"
+    check(tag + "置いてあり、言語が %s" % lang, bool(page) and ('<html lang="%s">' % lang) in page)
+    check(tag + "canonical が自分の URL を一つだけ指し、言語の版を英語と日本語の二つで名指す",
+          re.findall(r'<link rel="canonical" href="([^"]+)">', page) == [URL + name]
+          and sorted(re.findall(r'<link rel="alternate" hreflang="(ja|en)" href="([^"]+)">', page))
+          == [("en", URL + "legal.html"), ("ja", URL + "legal.ja.html")])
+    check(tag + "トップの頁と、もう一つの言語の頁へつなぐ", '<a href="./">' in page and ('<a href="./%s"' % other) in page)
+    pstyle = re.findall(r"<style>(.*?)</style>", page, re.S)
+    pcsp = re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page)
+    check(tag + "スタイルと CSP が、デザインの頁と一字一句同じ（配色・書体・拡大・動きの決めは、そちらで確かめている）",
+          len(pstyle) == 1 and pstyle == design_style and len(pcsp) == 1 and pcsp == design_csp)
+    check(tag + "台本も様式も外のスタイルシートも持たず、どこにも接続しない（default-src 'none' で、接続の例外が無い）",
+          "<script" not in page and "<form" not in page and not re.search(r'<link[^>]+rel="stylesheet"', page)
+          and bool(pcsp) and pcsp[0].startswith("default-src 'none'") and "connect-src" not in pcsp[0]
+          and "'unsafe-inline'" not in pcsp[0] and "document.cookie" not in page)
+    check(tag + "帯をデザインの頁と一字一句同じに写し、画像の要素はロゴの一つだけで、代替文を持つ",
+          design_band is not None and page.count(design_band.group(0)) == 1
+          and len(re.findall(r"<img\b[^>]*>", page)) == 1 and 'alt="The golden-window conjecture"' in page)
+    lfoot = re.search(r"<footer>(.*?)</footer>", page, re.S)
+    lfoot = lfoot.group(1) if lfoot else ""
+    dis = "DISCLAIMER.md" if lang == "ja" else "DISCLAIMER.en.md"
+    check(tag + "頁の下の欄が、運営者の名と CC BY 4.0 と、同じ言語の免責事項と、変えた日（%s）を書く" % LEGAL_UPDATED,
+          "© 2026 Takuya Nemoto · CC BY 4.0" in lfoot and ("blob/main/%s\"" % dis) in lfoot
+          and ('<time datetime="%s">%s</time>' % (LEGAL_UPDATED, LEGAL_UPDATED)) in lfoot)
+    check(tag + "節の並びが決めたとおり", re.findall(r'<h2 id="([a-z]+)">', page) == LEGAL_SECTIONS,
+          repr(re.findall(r'<h2 id="([a-z]+)">', page)))
+    rawparas = re.findall(r"<p>(.*?)</p>", page, re.S)
+    miss = [m for m in LEGAL_MUST[lang] if not any(m in r for r in rawparas)]
+    check(tag + "約束の文 %d がどれも段落の中にある" % len(LEGAL_MUST[lang]), not miss, " / ".join(m[:30] for m in miss))
+    body = re.search(r'<main id="main"[^>]*>(.*?)</main>', page, re.S)
+    body = inner(body.group(1)) if body else ""
+    check(tag + "本文が裁判所の名を挙げない（この頁は裁判所を定めない）",
+          bool(body) and re.search(r"地方裁判所|簡易裁判所|宇都宮|District Court|Summary Court|Utsunomiya", body) is None)
+    check(tag + "本文に、勧めの語（してください・please）が無い",
+          bool(body) and "してください" not in body and not re.search(r"\bplease\b", body, re.I))
+    sns = re.search(r'<h2 id="sns">[^<]*</h2>\n(.*?)\n\n<h2', page, re.S)
+    sns_ps = re.findall(r"<p>(.*?)</p>", sns.group(1)) if sns else []
+    check(tag + "SNS の節が、決めた %d 文を、この順で一文ずつ段落に置き、ほかを持たない" % len(SNS[lang]),
+          sns is not None and [_html.unescape(x) for x in sns_ps] == SNS[lang]
+          and sns.group(1).strip() == "\n".join("<p>%s</p>" % x for x in sns_ps), repr(sns_ps[:1]))
+    check(tag + "SNS の節が、どの SNS の名もリンクも持たない",
+          sns is not None and "<a " not in sns.group(1) and re.search(SNS_NAMES, inner(sns.group(1))) is None)
+    check(tag + "配色の鍵の名（%s）が、トップの頁の台本の鍵と同じ" % THEME_KEY,
+          ("<code>%s</code>" % THEME_KEY) in page)
+    # 引いた条。全文を置いたものは一字一句同じ、切り出したものは写しの部分文字列で、全文より短い。
+    lq = re.findall(r'<blockquote lang="([a-z]+)" data-statute="([^"]+)" data-cut="(whole|excerpt)"><p>(.*?)</p></blockquote>',
+                    page, re.S)
+    lwrong = []
+    for qlang, key, cutk, qbody in lq:
+        fullt = larts.get(key, {}).get("text", "")
+        qbody = _html.unescape(qbody)
+        if qlang != "ja" or not fullt or (cutk == "whole" and qbody != fullt) \
+                or (cutk == "excerpt" and (qbody not in fullt or len(qbody) >= len(fullt))):
+            lwrong.append(key)
+    check(tag + "置いた条の文が、写しと一字一句同じか、写しから切り出したもの", bool(lq) and not lwrong, ", ".join(lwrong))
+    counts = {}
+    for _, key, _, _ in lq:
+        counts[key] = counts.get(key, 0) + 1
+    check(tag + "条を、決めた回数ずつ引く（%d 条・%d か所）" % (len(LEGAL_QUOTES), sum(LEGAL_QUOTES.values())),
+          counts == LEGAL_QUOTES, repr(counts))
+    check(tag + "引く条の数と、引いたところの数を、実際の数で名乗る",
+          span(page, "legal-statute-count") == str(len(counts)) and span(page, "legal-quote-count") == str(len(lq)),
+          "%s・%s" % (span(page, "legal-statute-count"), span(page, "legal-quote-count")))
+    lnote = "切り出しました" if lang == "ja" else "is cut to"
+    lex = re.findall(r'<p>([^\n]*)</p>\n<blockquote lang="ja" data-statute="[^"]+" data-cut="excerpt">', page)
+    n_lex = len([1 for _, _, c, _ in lq if c == "excerpt"])
+    check(tag + "切り出した条の %d か所が、どれも直前の文で切り出したところを書く" % LEGAL_EXCERPTS,
+          n_lex == LEGAL_EXCERPTS and len(lex) == n_lex and all(lnote in x for x in lex))
+    lrows = re.findall(r"<tr><td>([^<]+)</td><td>([^<]+)</td><td><code>(\w+)</code></td><td><code>([0-9a-f]{64})</code></td></tr>", page)
+    order = []
+    for _, key, _, _ in lq:
+        if key not in order:
+            order.append(key)
+    check(tag + "引いた条の表が、引いた順に、写しの法令名・条・法令 ID・SHA-256 と同じ",
+          bool(lrows) and lrows == [(larts[k]["title"], k.split(" ", 1)[1], larts[k]["law_id"], larts[k]["sha256"])
+                                    for k in order if k in larts], "%d 行" % len(lrows))
+LQ_RE = r'<blockquote lang="[a-z]+" data-statute="([^"]+)" data-cut="(?:whole|excerpt)">'
+check("二つの言語の頁が、同じ条を同じ順で、同じ数だけ引く",
+      bool(re.findall(LQ_RE, read(LEGAL_PAGES[0])))
+      and re.findall(LQ_RE, read(LEGAL_PAGES[0])) == re.findall(LQ_RE, read(LEGAL_PAGES[1])))
 
 print("\n" + "-" * 58)
 if failures:
