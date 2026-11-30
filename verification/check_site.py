@@ -622,12 +622,71 @@ check("帯と飾りの各段が、両端の二つを長さの 1/φ² ずつ残�
       bool(band) and bool(orn_long) and bool(orn_short)
       and rows_ok(re.sub(r'<rect width="[^"]*" height="[^"]*" class="gw-band-ink"/>', "", band[0]))
       and rows_ok(orn_long[0]) and all(rows_ok(o) for o in orn_short))
-sq = [float(w) for w in re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="\1" class="gw-seal-sq"', seal[0])] if seal else []
-svb = re.search(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"', seal[0]) if seal else None
-check("渦の正方形の辺が 1/φ ずつ縮み、外の長方形の縦と横の比が φ である",
+sq_xy = [tuple(map(float, m)) for m in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="\3" class="gw-seal-sq"', seal[0])] if seal else []
+sq = [s_ for _, _, s_ in sq_xy]
+# 2026-12-01 から、渦は墨の地に置いた版になり、viewBox は周りの余白を含む。外の長方形は、正方形の並びの外枠そのもので測る
+# （それまでは viewBox から線の太さを引いて測っていた）。
+box = ((min(x for x, _, _ in sq_xy), min(y for _, y, _ in sq_xy), max(x + s_ for x, _, s_ in sq_xy), max(y + s_ for _, y, s_ in sq_xy))
+       if sq_xy else (0, 0, 0, 0))
+check("渦の正方形の辺が 1/φ ずつ縮み、正方形が埋める外の長方形の縦と横の比が φ である",
       len(sq) >= 4 and all(abs(sq[i + 1] / sq[i] - 1 / PHI) < 0.002 for i in range(len(sq) - 1))
-      and svb is not None and abs((float(svb.group(4)) - 1) / (float(svb.group(3)) - 1) - PHI) < 0.001,
+      and box[2] > box[0] and abs((box[3] - box[1]) / (box[2] - box[0]) - PHI) < 0.001,
       "%d 個" % len(sq))
+
+# 2026-12-01。版。墨の地が viewBox を埋め、金の細い枠を内側に引き、長方形の周りの余白は四辺で同じ。
+# 渦の目は、正方形を切り取る操作を倍精度で 40 回まわした円弧の端と、0.01 の内で同じ位置にある（頁は小数第二位で丸める）。
+def pole_by_steps(width, steps=40):
+    x = y = 0.0
+    w, h = width, width * PHI
+    ex = ey = 0.0
+    for i in range(steps):
+        k = i % 4
+        if k == 0:
+            s_ = w; ex, ey = x + s_, y + s_; y += s_; h -= s_
+        elif k == 1:
+            s_ = h; ex, ey = x + w - s_, y + s_; w -= s_
+        elif k == 2:
+            s_ = w; ex, ey = x, y + h - s_; h -= s_
+        else:
+            s_ = h; ex, ey = x + s_, y; x += s_; w -= s_
+    return ex, ey
+
+
+svb = re.search(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"', seal[0]) if seal else None
+vb4 = [float(v) for v in svb.groups()] if svb else [0, 0, 0, 0]
+ink = re.search(r'<rect width="([\d.]+)" height="([\d.]+)" class="gw-plate-ink"/>', seal[0]) if seal else None
+frame = re.search(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" class="gw-plate-frame"', seal[0]) if seal else None
+mat = re.search(r'<g transform="translate\(([\d.]+) ([\d.]+)\)">', seal[0]) if seal else None
+pole = re.search(r'<path d="M([\d.]+) ([\d.]+)a([\d.]+) \3 0 1 0 ([\d.]+) 0a\3 \3 0 1 0 -\4 0" class="gw-plate-pole"/>', seal[0]) if seal else None
+plate_ok = bool(ink and frame and mat and pole) and vb4[:2] == [0, 0]
+if plate_ok:
+    mx, my = float(mat.group(1)), float(mat.group(2))
+    fx, fy, fw, fh = (float(v) for v in frame.groups())
+    r_ = float(pole.group(3))
+    px, py = float(pole.group(1)) + r_, float(pole.group(2))
+    qx, qy = pole_by_steps(box[2] - box[0])
+    plate_ok = (abs(float(ink.group(1)) - vb4[2]) < 0.01 and abs(float(ink.group(2)) - vb4[3]) < 0.01
+                and mx == my and abs(vb4[2] - (box[2] - box[0]) - 2 * mx) < 0.02 and abs(vb4[3] - (box[3] - box[1]) - 2 * my) < 0.02
+                and fx == fy and 0 < fx < mx and abs(fx + fw + fx - vb4[2]) < 0.02 and abs(fy + fh + fy - vb4[3]) < 0.02
+                and abs(float(pole.group(4)) - 2 * r_) < 1e-9
+                and abs(px - qx) < 0.01 and abs(py - qy) < 0.01)
+check("渦の版：墨の地が viewBox を埋め、金の枠が内側にあり、余白は四辺で同じで、渦の目が正方形を切り取る操作の極限にある（40 回まわして数え直す）",
+      plate_ok)
+
+# 仕切りの線。左端を δ = 0、右端を δ = 1 と読み、窓 1/φ < δ < 2/3 の区間だけを金にする。百分率を式から数え直す。
+rule_css = re.search(r"\.rule \{ height: 3px; background: linear-gradient\(90deg, transparent ([\d.]+)%, var\(--gw-gold\) ([\d.]+)% ([\d.]+)%, transparent ([\d.]+)%\)", css)
+check("仕切りの線の金の区間が、窓の両端 100/φ % と 200/3 % に、小数第四位まで合う",
+      rule_css is not None and rule_css.group(1) == rule_css.group(2) == "%.4f" % (100 / PHI)
+      and rule_css.group(3) == rule_css.group(4) == "%.4f" % (200 / 3) and html.count('<hr class="rule">') >= 1,
+      repr(rule_css.groups() if rule_css else None))
+
+# 動き。渦を引く動きと目を灯す動きは、動きを許す設定の中にだけ書き、円弧は pathLength を 1 にする。
+motion = re.search(r"@media \(prefers-reduced-motion: no-preference\) \{\n(.*?)\n\}", css, re.S)
+anim_lines = [l for l in css.split("\n") if re.search(r"(?<![-\w])animation:", l)]
+check("渦を引く動きと目を灯す動きが、動きを許す設定の中にだけあり、円弧の長さを 1 と数える",
+      motion is not None and "gw-draw" in motion.group(1) and "gw-lit" in motion.group(1)
+      and all(l in motion.group(1) for l in anim_lines) and len(anim_lines) == 2
+      and seal and 'class="gw-seal-arc"' in seal[0] and 'pathLength="1"' in seal[0])
 deco = band + seal + orn_long + orn_short
 check("帯・渦・飾りが、長方形と道だけで描かれ、字も外への参照も持たず、読み上げない",
       bool(deco) and all(set(re.findall(r"<([a-zA-Z]+)", d)) <= {"svg", "g", "rect", "path"} and 'aria-hidden="true"' in d

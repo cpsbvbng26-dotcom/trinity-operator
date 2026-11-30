@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qf7I/WaLgc6tJnp4LqEjGQJo6E/OCHOC9t3OItQBo0I=' 'sha256-tHd4qJ0R/vQfI0CbRTiL3XGSi+Tun7VhOcDbx08aLKA=' 'sha256-xEIumBm9hib706cHxKRcWJ5xUwqNwJIdRC/4mVeA9hE=' 'sha256-L1fe9dGihr+4yG1JJ8R6SYmSglM+P/uo9XZ1Ax/C4fk='; style-src 'sha256-ttanB5Bb5LSksKQbiRa1D/lfiyhYCCaAzPT+IxZobYQ='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qf7I/WaLgc6tJnp4LqEjGQJo6E/OCHOC9t3OItQBo0I=' 'sha256-tHd4qJ0R/vQfI0CbRTiL3XGSi+Tun7VhOcDbx08aLKA=' 'sha256-xEIumBm9hib706cHxKRcWJ5xUwqNwJIdRC/4mVeA9hE=' 'sha256-L1fe9dGihr+4yG1JJ8R6SYmSglM+P/uo9XZ1Ax/C4fk='; style-src 'sha256-40WML20qdaUInWZkmv9WLQhkGdoHhGYlji07Rj3WbXE='; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>The golden-window conjecture</title>
 <meta name="description" content="A conjecture on a three-player repeated game, and its proof: for discount factors in the window from 1/φ to 2/3, the payoffs that can be kept without randomization form a set of length zero, whose dimension is the root of an equation in δ. Both parts were resolved on 18 November 2026. Part (a) and the formula of part (b) are special cases of known theorems; continuity and strict increase in δ and the limits at both ends were not found in the texts read.">
 <meta name="robots" content="index, follow">
@@ -823,14 +823,26 @@ footer { border-top: 1px solid var(--line); margin-top: 2rem; }
 .hero { position: relative; }
 .hero .gw-orn-long { display: block; margin: var(--sp-3) 0 var(--sp-5); }
 .gw-seal { display: none; }
-.gw-seal-sq { fill: none; stroke: var(--line); }
-.gw-seal-arc { fill: none; stroke: var(--accent); stroke-linecap: round; }
+.gw-plate-ink { fill: var(--gw-ink); }
+.gw-plate-frame { fill: none; stroke: var(--gw-gold); }
+.gw-seal-sq { fill: none; stroke: var(--gw-gold); stroke-opacity: 0.42; }
+.gw-seal-arc { fill: none; stroke: var(--gw-gold); stroke-linecap: round; }
+.gw-plate-pole { fill: var(--gw-gold); }
 @media (min-width: 62rem) {
   .hero { isolation: isolate; }
   .hero .gw-seal { display: block; position: absolute; top: 4.5rem; right: 1.5rem; width: 7rem; height: auto; filter: drop-shadow(1px 1px 0 var(--card)); }
-  .hero::after { content: ''; position: absolute; z-index: -1; top: 2.5rem; right: -1rem; width: 12rem; height: 15rem; pointer-events: none; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: .75rem .75rem; -webkit-mask-image: radial-gradient(closest-side, var(--text), transparent); mask-image: radial-gradient(closest-side, var(--text), transparent); }
-  .hero > .eyebrow, .hero > h1, .hero > .romaji { padding-right: 9rem; }
+  .hero::after { content: ''; position: absolute; z-index: -1; top: 2rem; right: -1.5rem; width: 14rem; height: 18rem; pointer-events: none; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: .75rem .75rem; -webkit-mask-image: radial-gradient(closest-side, var(--text), transparent); mask-image: radial-gradient(closest-side, var(--text), transparent); }
+  .hero > .eyebrow, .hero > h1, .hero > .romaji { padding-right: 11rem; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .gw-seal-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gw-draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
+  .hero .gw-plate-pole { opacity: 0; animation: gw-lit .6s ease-out 2.6s forwards; }
+}
+@keyframes gw-draw { to { stroke-dashoffset: 0; } }
+@keyframes gw-lit { to { opacity: 1; } }
+.rule { height: 3px; background: linear-gradient(90deg, transparent 61.8034%, var(--gw-gold) 61.8034% 66.6667%, transparent 66.6667%), linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; box-shadow: none; }
+.sec-head h2::before { font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent-soft); color: var(--text); }
 .gw-orn-fill { fill: var(--accent); }
 .sec-head h2::after { content: none; }
 .sec-head .gw-orn-short { display: block; margin-top: var(--sp-3); }
@@ -880,7 +892,7 @@ footer { border-top: 2px solid var(--gw-gold); }
 <main id="main" tabindex="-1">
 
   <section class="wrap hero">
-    <svg class="gw-seal" viewBox="-0.5 -0.5 101 162.8" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100" height="100" class="gw-seal-sq" stroke-width="1"/><rect x="38.2" y="100" width="61.8" height="61.8" class="gw-seal-sq" stroke-width="1"/><rect x="0" y="123.61" width="38.2" height="38.2" class="gw-seal-sq" stroke-width="1"/><rect x="0" y="100" width="23.61" height="23.61" class="gw-seal-sq" stroke-width="1"/><rect x="23.61" y="100" width="14.59" height="14.59" class="gw-seal-sq" stroke-width="1"/><rect x="29.18" y="114.59" width="9.02" height="9.02" class="gw-seal-sq" stroke-width="1"/><rect x="23.61" y="118.03" width="5.57" height="5.57" class="gw-seal-sq" stroke-width="1"/><rect x="23.61" y="114.59" width="3.44" height="3.44" class="gw-seal-sq" stroke-width="1"/><path d="M0 0A100 100 0 0 1 100 100A61.8 61.8 0 0 1 38.2 161.8A38.2 38.2 0 0 1 0 123.61A23.61 23.61 0 0 1 23.61 100A14.59 14.59 0 0 1 38.2 114.59A9.02 9.02 0 0 1 29.18 123.61A5.57 5.57 0 0 1 23.61 118.03A3.44 3.44 0 0 1 27.05 114.59" class="gw-seal-arc" stroke-width="1.5"/></svg>
+    <svg class="gw-seal" viewBox="0 0 118 179.8" aria-hidden="true" focusable="false"><rect width="118" height="179.8" class="gw-plate-ink"/><rect x="3.5" y="3.5" width="111" height="172.8" class="gw-plate-frame" stroke-width="0.6"/><g transform="translate(9 9)"><rect x="0" y="0" width="100" height="100" class="gw-seal-sq" stroke-width="0.5"/><rect x="38.2" y="100" width="61.8" height="61.8" class="gw-seal-sq" stroke-width="0.5"/><rect x="0" y="123.61" width="38.2" height="38.2" class="gw-seal-sq" stroke-width="0.5"/><rect x="0" y="100" width="23.61" height="23.61" class="gw-seal-sq" stroke-width="0.5"/><rect x="23.61" y="100" width="14.59" height="14.59" class="gw-seal-sq" stroke-width="0.5"/><rect x="29.18" y="114.59" width="9.02" height="9.02" class="gw-seal-sq" stroke-width="0.5"/><rect x="23.61" y="118.03" width="5.57" height="5.57" class="gw-seal-sq" stroke-width="0.5"/><rect x="23.61" y="114.59" width="3.44" height="3.44" class="gw-seal-sq" stroke-width="0.5"/><path d="M0 0A100 100 0 0 1 100 100A61.8 61.8 0 0 1 38.2 161.8A38.2 38.2 0 0 1 0 123.61A23.61 23.61 0 0 1 23.61 100A14.59 14.59 0 0 1 38.2 114.59A9.02 9.02 0 0 1 29.18 123.61A5.57 5.57 0 0 1 23.61 118.03A3.44 3.44 0 0 1 27.05 114.59" class="gw-seal-arc" stroke-width="1.5" pathLength="1"/><path d="M26.04 117.08a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0" class="gw-plate-pole"/></g></svg>
     <p class="eyebrow reveal">Conjecture</p>
     <h1 class="serif reveal">The golden-window conjecture</h1>
     <p class="romaji reveal">黄金比の窓の予想</p>
