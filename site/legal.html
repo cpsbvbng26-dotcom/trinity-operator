@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-PCfsePUBs4WgPn2mCERTLUHLa2hQ3UPF2gE2F2uSmIk='; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Use, disclaimer and personal information · The golden-window conjecture</title>
+<meta name="description" content="How the golden-window conjecture site handles use, liability, licences, personal information, advertising, governing law and social media, with the Japanese articles of law it relies on.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://golden-window-conjecture.vercel.app/legal.html">
+<link rel="alternate" hreflang="en" href="https://golden-window-conjecture.vercel.app/legal.html">
+<link rel="alternate" hreflang="ja" href="https://golden-window-conjecture.vercel.app/legal.ja.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<style>
+:root {
+  --bg: #faf9f7;
+  --card: #ffffff;
+  --card-lo: #fcfbf9;
+  --text: #17171a;
+  --muted: #63636b;
+  --faint: #727278;
+  --line: #e6e4df;
+  --accent: #8a6a3d;
+  --glow: rgba(255, 255, 255, .72);
+  --edge-hi: rgba(255, 255, 255, .9);
+  --shadow-face: inset 0 1px 0 rgba(255, 255, 255, .9), .5px 1px 1px rgba(23, 23, 26, .05), 1px 2px 6px -1px rgba(23, 23, 26, .07);
+  --shadow-front: inset 0 1px 0 rgba(255, 255, 255, .9), 1px 3px 6px rgba(23, 23, 26, .08), 6px 16px 36px -10px rgba(23, 23, 26, .22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121214;
+    --card: #191919;
+    --card-lo: #161618;
+    --text: #ececee;
+    --muted: #9c9ca4;
+    --faint: #81818b;
+    --line: #2a2a2d;
+    --accent: #b08d57;
+    --glow: rgba(176, 141, 87, .045);
+    --edge-hi: rgba(255, 255, 255, .04);
+    --shadow-face: inset 0 1px 0 rgba(255, 255, 255, .05), .5px 1px 1px rgba(0, 0, 0, .3), 1px 2px 6px -1px rgba(0, 0, 0, .28);
+    --shadow-front: inset 0 1px 0 rgba(255, 255, 255, .08), 1px 3px 6px rgba(0, 0, 0, .38), 6px 16px 36px -10px rgba(0, 0, 0, .52);
+  }
+}
+:root {
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --measure: 40rem;
+  --page: 48rem;
+}
+html { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(70rem 40rem at 8% -6%, var(--glow), transparent 70%) no-repeat, var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.9;
+}
+.wrap { max-width: calc(var(--page) + 3rem); margin: 0 auto; padding: 0 1.5rem; }
+header { border-bottom: 1px solid var(--line); box-shadow: var(--shadow-face); }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-top: .75rem; padding-bottom: .75rem; }
+.mark { display: inline-flex; line-height: 0; }
+.mark img { width: 2rem; height: 2rem; border-radius: .3rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.nav a { font-size: var(--fs-sm); color: var(--muted); }
+h1, h2 { font-family: var(--font-serif); font-weight: 600; line-height: 1.4; text-wrap: balance; }
+h1 { font-size: var(--fs-xl); margin: 3rem 0 1rem; }
+h2 { font-size: var(--fs-lg); margin: 2.5rem 0 .75rem; }
+.prose { max-width: var(--measure); }
+.prose p, .prose li { color: var(--text); }
+.prose .note { color: var(--muted); font-size: var(--fs-sm); }
+.prose a, .foot a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.prose code { font-family: var(--font-mono); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--fs-sm); margin: 1rem 0; background: linear-gradient(180deg, var(--card), var(--card-lo)); box-shadow: var(--shadow-face); }
+.prose th, .prose td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.prose th { color: var(--muted); font-weight: 600; }
+.prose td, .prose th { min-width: 7rem; }
+.prose td code { overflow-wrap: normal; white-space: nowrap; }
+blockquote { margin: 1rem 0; padding: .6rem 1rem; background: linear-gradient(180deg, var(--card), var(--card-lo)); border-left: 3px solid var(--accent); border-radius: 0 .5rem .5rem 0; box-shadow: var(--shadow-face); }
+blockquote p { margin: 0; white-space: pre-line; font-family: var(--font-serif); font-size: var(--fs-sm); }
+.gist { color: var(--muted); font-size: var(--fs-sm); }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; }
+.foot { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding-top: 1.5rem; padding-bottom: 2rem; font-size: var(--fs-xs); color: var(--faint); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .3rem; }
+.skip-link { position: absolute; left: 1rem; top: -3rem; padding: .55rem 1rem; color: var(--bg); background: var(--text); font-size: var(--fs-sm); border-radius: .5rem; }
+.skip-link:focus { top: 1rem; box-shadow: var(--shadow-front); }
+/* 2026-11-23。予想のサイトの意匠。帯と題の下の飾りは、トップの頁（researcher-profile の golden-window-design.js が描く）から写す。
+   色はロゴの二色で、明暗どちらでも同じ。check_site.py が、トップの頁と一字一句同じかを見る。 */
+:root {
+  --gw-ink: #161a23;
+  --gw-gold: #c9a13b;
+}
+.gw-band { display: block; width: 100%; }
+.gw-band-ink { fill: var(--gw-ink); }
+.gw-band-gold { fill: var(--gw-gold); }
+.gw-orn-fill { fill: var(--accent); }
+.gw-orn-long { display: block; margin: -.25rem 0 1.5rem; }
+footer { border-top: 2px solid var(--gw-gold); }
+@media (max-width: 30rem) {
+  .head-row { flex-wrap: wrap; }
+  .wrap { padding: 0 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* 2026-11-23。奥行き。光は左上から一方向で、影は右下へ落ちる。値はトップの頁の段と同じ。紙では影も濃淡も外す。 */
+@media print {
+  *, *::before, *::after { box-shadow: none !important; background-image: none !important; }
+  .gw-band { display: none; }
+  :root { --gw-gold: #000; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <svg class="gw-band" viewBox="0 0 1000 12" height="12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="1000" height="12" class="gw-band-ink"/><g class="gw-band-gold"><rect x="0" y="1.5" width="55.73" height="2"/><rect x="90.17" y="1.5" width="55.73" height="2"/><rect x="236.07" y="1.5" width="55.73" height="2"/><rect x="326.24" y="1.5" width="55.73" height="2"/><rect x="618.03" y="1.5" width="55.73" height="2"/><rect x="708.2" y="1.5" width="55.73" height="2"/><rect x="854.1" y="1.5" width="55.73" height="2"/><rect x="944.27" y="1.5" width="55.73" height="2"/><rect x="0" y="5" width="21.29" height="2"/><rect x="34.44" y="5" width="21.29" height="2"/><rect x="90.17" y="5" width="21.29" height="2"/><rect x="124.61" y="5" width="21.29" height="2"/><rect x="236.07" y="5" width="21.29" height="2"/><rect x="270.51" y="5" width="21.29" height="2"/><rect x="326.24" y="5" width="21.29" height="2"/><rect x="360.68" y="5" width="21.29" height="2"/><rect x="618.03" y="5" width="21.29" height="2"/><rect x="652.48" y="5" width="21.29" height="2"/><rect x="708.2" y="5" width="21.29" height="2"/><rect x="742.65" y="5" width="21.29" height="2"/><rect x="854.1" y="5" width="21.29" height="2"/><rect x="888.54" y="5" width="21.29" height="2"/><rect x="944.27" y="5" width="21.29" height="2"/><rect x="978.71" y="5" width="21.29" height="2"/><rect x="0" y="8.5" width="8.13" height="2"/><rect x="13.16" y="8.5" width="8.13" height="2"/><rect x="34.44" y="8.5" width="8.13" height="2"/><rect x="47.6" y="8.5" width="8.13" height="2"/><rect x="90.17" y="8.5" width="8.13" height="2"/><rect x="103.33" y="8.5" width="8.13" height="2"/><rect x="124.61" y="8.5" width="8.13" height="2"/><rect x="137.77" y="8.5" width="8.13" height="2"/><rect x="236.07" y="8.5" width="8.13" height="2"/><rect x="249.22" y="8.5" width="8.13" height="2"/><rect x="270.51" y="8.5" width="8.13" height="2"/><rect x="283.67" y="8.5" width="8.13" height="2"/><rect x="326.24" y="8.5" width="8.13" height="2"/><rect x="339.39" y="8.5" width="8.13" height="2"/><rect x="360.68" y="8.5" width="8.13" height="2"/><rect x="373.84" y="8.5" width="8.13" height="2"/><rect x="618.03" y="8.5" width="8.13" height="2"/><rect x="631.19" y="8.5" width="8.13" height="2"/><rect x="652.48" y="8.5" width="8.13" height="2"/><rect x="665.63" y="8.5" width="8.13" height="2"/><rect x="708.2" y="8.5" width="8.13" height="2"/><rect x="721.36" y="8.5" width="8.13" height="2"/><rect x="742.65" y="8.5" width="8.13" height="2"/><rect x="755.8" y="8.5" width="8.13" height="2"/><rect x="854.1" y="8.5" width="8.13" height="2"/><rect x="867.26" y="8.5" width="8.13" height="2"/><rect x="888.54" y="8.5" width="8.13" height="2"/><rect x="901.7" y="8.5" width="8.13" height="2"/><rect x="944.27" y="8.5" width="8.13" height="2"/><rect x="957.43" y="8.5" width="8.13" height="2"/><rect x="978.71" y="8.5" width="8.13" height="2"/><rect x="991.87" y="8.5" width="8.13" height="2"/></g></svg>
+  <div class="wrap head-row">
+    <a class="mark" href="./"><img src="./favicon.svg" alt="The golden-window conjecture" width="32" height="32"></a>
+    <nav class="nav">
+      <a href="./">Top page</a>
+      <a href="./legal.ja.html" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main" tabindex="-1" class="wrap">
+<div class="prose">
+
+<h1>Use, disclaimer and personal information</h1>
+<svg class="gw-orn gw-orn-long" viewBox="0 0 96 12.5" width="96" height="12.5" aria-hidden="true" focusable="false"><g class="gw-orn-fill"><rect x="0" y="0" width="96" height="2"/><rect x="0" y="3.5" width="36.67" height="2"/><rect x="59.33" y="3.5" width="36.67" height="2"/><rect x="0" y="7" width="14.01" height="2"/><rect x="22.66" y="7" width="14.01" height="2"/><rect x="59.33" y="7" width="14.01" height="2"/><rect x="81.99" y="7" width="14.01" height="2"/><rect x="0" y="10.5" width="5.35" height="2"/><rect x="8.66" y="10.5" width="5.35" height="2"/><rect x="22.66" y="10.5" width="5.35" height="2"/><rect x="31.32" y="10.5" width="5.35" height="2"/><rect x="59.33" y="10.5" width="5.35" height="2"/><rect x="67.99" y="10.5" width="5.35" height="2"/><rect x="81.99" y="10.5" width="5.35" height="2"/><rect x="90.65" y="10.5" width="5.35" height="2"/></g></svg>
+
+<h2 id="about">About this page</h2>
+<p>This page covers the golden-window conjecture site (golden-window-conjecture.vercel.app): the top page, this page, the design page and the page for missing addresses.</p>
+<p>The site is run by Takuya Nemoto.</p>
+<p>The site is built from the trinity-operator repository, so the operator’s <a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md">disclaimer</a> (DISCLAIMER.md, in Japanese, with an English translation) also covers it.</p>
+<p>This page applies that disclaimer to this site.</p>
+<p>Where the two differ, the Japanese DISCLAIMER.md prevails.</p>
+<p>This page is not a contract.</p>
+<p>Reading or using the site is not taken as agreement to anything.</p>
+<p>It is the operator’s own understanding. It is not legal advice.</p>
+<p>No lawyer has reviewed this page.</p>
+<p>The articles are copied in this repository at <a href="https://github.com/cpsbvbng26-dotcom/trinity-operator/blob/main/verification/legal-statutes.json"><code>verification/legal-statutes.json</code></a>, with the SHA-256 of each article. The text was fetched from the e-Gov law API.</p>
+<p>Each article is given in the original Japanese. The English after it is a summary, not a translation. No official English translation is used.</p>
+<p>This page quotes <span id="legal-statute-count">6</span> articles, in <span id="legal-quote-count">7</span> places. They are listed at the end.</p>
+<p>Long articles are cut to the paragraph or item the text relies on. Each cut says what was cut.</p>
+<p>This page was placed on 2026-11-30.</p>
+
+<h2 id="status">What the site is</h2>
+<p>The site states a conjecture on a three-player repeated game, and its proof.</p>
+<p>The papers behind it are preprints, and the note is a document in the repository. None of them has been peer-reviewed.</p>
+<p>No third party has recognised the proofs.</p>
+<p>The status on the top page is the operator’s reading as of the date at its foot.</p>
+<p>Errors are corrected in the note. They are recorded, not erased.</p>
+<p>A posted paper is frozen. The operator does not alter a posted PDF. Corrections go into the note.</p>
+<p>The results are about a model. They do not say how real people, firms or markets behave.</p>
+<p>Nothing on the site is advice on investment, business, policy, law, medicine or any other decision.</p>
+<p>The figure on the top page is numerical evidence drawn in the browser. It is not a proof.</p>
+<p>The operator does not promise that the site will stay online, or that it can be read at any given time.</p>
+<p>This section states what the operator does not promise. It is not a clause that exempts the operator from liability.</p>
+
+<h2 id="liability">Responsibility</h2>
+<p>The operator is liable for loss arising from the site as the Civil Code, the Consumer Contract Act and other laws provide.</p>
+<p>This page neither excludes nor limits that liability.</p>
+<p>The operator follows the articles below whether or not it is a business under the Consumer Contract Act.</p>
+<p>The operator places no clause that Article 8(1) of the Consumer Contract Act makes void. Article 8 is cut to its paragraph 1 here.</p>
+<blockquote lang="ja" data-statute="消費者契約法 第8条" data-cut="excerpt"><p>第八条 次に掲げる消費者契約の条項は、無効とする。 一 事業者の債務不履行により消費者に生じた損害を賠償する責任の全部を免除し、又は当該事業者にその責任の有無を決定する権限を付与する条項 二 事業者の債務不履行（当該事業者、その代表者又はその使用する者の故意又は重大な過失によるものに限る。）により消費者に生じた損害を賠償する責任の一部を免除し、又は当該事業者にその責任の限度を決定する権限を付与する条項 三 消費者契約における事業者の債務の履行に際してされた当該事業者の不法行為により消費者に生じた損害を賠償する責任の全部を免除し、又は当該事業者にその責任の有無を決定する権限を付与する条項 四 消費者契約における事業者の債務の履行に際してされた当該事業者の不法行為（当該事業者、その代表者又はその使用する者の故意又は重大な過失によるものに限る。）により消費者に生じた損害を賠償する責任の一部を免除し、又は当該事業者にその責任の限度を決定する権限を付与する条項</p></blockquote>
+<p>Summary: a clause that wholly exempts a business from liability for loss caused to a consumer by its non-performance or tort, or that exempts it in part where it acted with intent or gross negligence, is void.</p>
+<p>The operator also places no clause that exempts it in part from liability for slight negligence. Article 8 is cut to its paragraph 3 here.</p>
+<blockquote lang="ja" data-statute="消費者契約法 第8条" data-cut="excerpt"><p>３ 事業者の債務不履行（当該事業者、その代表者又はその使用する者の故意又は重大な過失によるものを除く。）又は消費者契約における事業者の債務の履行に際してされた当該事業者の不法行為（当該事業者、その代表者又はその使用する者の故意又は重大な過失によるものを除く。）により消費者に生じた損害を賠償する責任の一部を免除する消費者契約の条項であって、当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。</p></blockquote>
+<p>Summary: a clause that exempts a business in part from liability for loss caused by its non-performance or tort without intent or gross negligence is void, unless the clause makes clear that it applies only to negligence other than gross negligence.</p>
+<p>The operator places no clause that restricts a consumer’s rights or adds to a consumer’s duties in the way Article 10 makes void.</p>
+<blockquote lang="ja" data-statute="消費者契約法 第10条" data-cut="whole"><p>（消費者の利益を一方的に害する条項の無効） 第十条 消費者の不作為をもって当該消費者が新たな消費者契約の申込み又はその承諾の意思表示をしたものとみなす条項その他の法令中の公の秩序に関しない規定の適用による場合に比して消費者の権利を制限し又は消費者の義務を加重する消費者契約の条項であって、民法第一条第二項に規定する基本原則に反して消費者の利益を一方的に害するものは、無効とする。</p></blockquote>
+<p>Summary: a clause that restricts a consumer’s rights or adds to a consumer’s duties beyond the default rules, and that one-sidedly harms the consumer’s interests against the principle of good faith, is void.</p>
+
+<h2 id="reuse">Reuse and licences</h2>
+<p>The text and the figure of the site’s pages are licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>, by the notice at the foot of each page.</p>
+<p>The script that draws the figure, and the script of the theme button, come from the researcher-profile repository. Its <a href="https://github.com/cpsbvbng26-dotcom/researcher-profile/blob/main/LICENSE">licence</a> is MIT.</p>
+<p>The logo and the images are made from the site’s logo. The design page gives their makers and licences.</p>
+<p>Works by others that the site names, such as the papers it was checked against, are not licensed by the operator. They belong to their right holders.</p>
+<p>The site quotes no other person’s text, except the articles of Japanese law on this page and on the design page, and two sentences of the CC BY 4.0 legal code on the design page.</p>
+<p>Statutes cannot be the subject of copyright, under Article 13 of the Copyright Act. The article is cut to its first item here.</p>
+<blockquote lang="ja" data-statute="著作権法 第13条" data-cut="excerpt"><p>第十三条 次の各号のいずれかに該当する著作物は、この章の規定による権利の目的となることができない。 一 憲法その他の法令</p></blockquote>
+<p>Summary: the Constitution and other laws and regulations cannot be the subject of the rights in that chapter.</p>
+<p>Section 5 of CC BY 4.0 and the last paragraph of the MIT licence disclaim warranties and limit the licensor’s liability. They work as far as the law allows.</p>
+<p>Where a licence is a contract between the operator and a consumer, the operator does not rely on any part of it that Article 8(1) of the Consumer Contract Act makes void.</p>
+
+<h2 id="privacy">Personal information</h2>
+<p>The site has no forms, no accounts and no comments.</p>
+<p>The pages’ code writes no cookies, and the host settings in this repository (<code>vercel.json</code>) add none.</p>
+<p>They load no analytics, no advertising and nothing from other hosts.</p>
+<p>Their Content Security Policy forbids them to connect anywhere (<code>connect-src 'none'</code> on the top page, and <code>default-src 'none'</code> with no exception for connections on the others).</p>
+<p>The figure is computed in the browser. It sends nothing.</p>
+<p>The theme button keeps the chosen theme (<code>light</code> or <code>dark</code>) in the browser’s local storage, under the key <code>researcher-profile-theme</code>. It is never sent.</p>
+<p>Clearing the site’s data in the browser removes it.</p>
+<p>The operator therefore receives no personal information through the pages. Article 2 of the Act on the Protection of Personal Information is cut to its paragraph 1 here.</p>
+<blockquote lang="ja" data-statute="個人情報保護法 第2条" data-cut="excerpt"><p>第二条 この法律において「個人情報」とは、生存する個人に関する情報であって、次の各号のいずれかに該当するものをいう。 一 当該情報に含まれる氏名、生年月日その他の記述等（文書、図画若しくは電磁的記録（電磁的方式（電子的方式、磁気的方式その他人の知覚によっては認識することができない方式をいう。次項第二号において同じ。）で作られる記録をいう。以下同じ。）に記載され、若しくは記録され、又は音声、動作その他の方法を用いて表された一切の事項（個人識別符号を除く。）をいう。以下同じ。）により特定の個人を識別することができるもの（他の情報と容易に照合することができ、それにより特定の個人を識別することができることとなるものを含む。） 二 個人識別符号が含まれるもの</p></blockquote>
+<p>Summary: personal information is information about a living individual by which a specific individual can be identified, including by easy collation with other information, or which contains an individual identification code.</p>
+<p>The site is served by Vercel. Vercel handles each request in order to deliver the pages, under its own terms and privacy policy.</p>
+<p>The pages send no referrer to the sites they link to (<code>Referrer-Policy: no-referrer</code>).</p>
+<p>Linked sites, such as GitHub, doi.org, Figshare, ORCID and Wikidata, are run by their own operators. The operator has not checked their content and does not guarantee it.</p>
+<p>Contact and error reports go through GitHub issues on the cpsbvbng26-dotcom repository. How the operator handles what is written there is set in the sections on information and on issue contents and language models in the <a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md">disclaimer</a>.</p>
+
+<h2 id="ads">Advertising</h2>
+<p>The site carries no advertising, no affiliate links and no sponsored content.</p>
+<p>Nobody has paid for, given anything for, or asked for any statement on the site.</p>
+<p>The operator sells nothing through the site.</p>
+<p>Article 5 of the Act against Unjustifiable Premiums and Misleading Representations is about representations a business makes on the goods or services it supplies.</p>
+<blockquote lang="ja" data-statute="景品表示法 第5条" data-cut="whole"><p>（不当な表示の禁止） 第五条 事業者は、自己の供給する商品又は役務の取引について、次の各号のいずれかに該当する表示をしてはならない。 一 商品又は役務の品質、規格その他の内容について、一般消費者に対し、実際のものよりも著しく優良であると示し、又は事実に相違して当該事業者と同種若しくは類似の商品若しくは役務を供給している他の事業者に係るものよりも著しく優良であると示す表示であつて、不当に顧客を誘引し、一般消費者による自主的かつ合理的な選択を阻害するおそれがあると認められるもの 二 商品又は役務の価格その他の取引条件について、実際のもの又は当該事業者と同種若しくは類似の商品若しくは役務を供給している他の事業者に係るものよりも取引の相手方に著しく有利であると一般消費者に誤認される表示であつて、不当に顧客を誘引し、一般消費者による自主的かつ合理的な選択を阻害するおそれがあると認められるもの 三 前二号に掲げるもののほか、商品又は役務の取引に関する事項について一般消費者に誤認されるおそれがある表示であつて、不当に顧客を誘引し、一般消費者による自主的かつ合理的な選択を阻害するおそれがあると認めて内閣総理大臣が指定するもの</p></blockquote>
+<p>Summary: a business must not make representations that show its goods or services as much better, or their terms as much more favourable, than they are, or other representations designated by the Prime Minister, where these unjustly induce customers and may impede their free and rational choice.</p>
+<p>The site supplies no goods or services in a transaction. It makes no representation of the kind the article covers.</p>
+
+<h2 id="abroad">Readers outside Japan</h2>
+<p>The site is run from Japan. It is written with Japanese law in view.</p>
+<p>The operator has not checked the site against the law of any other country, and does not claim that it complies with any.</p>
+<p>Because the pages collect nothing, they send the operator nothing about readers, from any country.</p>
+
+<h2 id="law">Governing law and courts</h2>
+<p>The disclaimer is read under the law of Japan. This page is read in the same way.</p>
+<p>This page names no court.</p>
+<p>Under Article 11 of the Code of Civil Procedure, parties can choose a court of first instance only by an agreement, in writing, on a specified legal relationship.</p>
+<blockquote lang="ja" data-statute="民事訴訟法 第11条" data-cut="whole"><p>（管轄の合意） 第十一条 当事者は、第一審に限り、合意により管轄裁判所を定めることができる。 ２ 前項の合意は、一定の法律関係に基づく訴えに関し、かつ、書面でしなければ、その効力を生じない。 ３ 第一項の合意がその内容を記録した電磁的記録によってされたときは、その合意は、書面によってされたものとみなして、前項の規定を適用する。</p></blockquote>
+<p>Summary: an agreement on the court of first instance takes effect only if it concerns actions based on a specified legal relationship and is made in writing, or by an electronic record of its content.</p>
+<p>This page is not a contract, so it cannot be such an agreement. The operator does not claim one.</p>
+<p>Terms of use that the operator sets for other services do not apply to this site.</p>
+<p>If a dispute arises, the court is the one the law decides.</p>
+
+<h2 id="sns">Social media</h2>
+<p>Only social media is run loosely.</p>
+<p>The operator’s social media posts are outside this site’s policies and checks, and are not verified as strictly as this site.</p>
+<p>Where a social media post and this site differ, this site prevails.</p>
+<p>Social media posts form no part of this site’s terms or commitments.</p>
+<p>The looseness concerns only how strictly posts are checked; the law is observed on social media too.</p>
+
+<h2 id="llm">Language models</h2>
+<p>This page, the design page and the page for missing addresses were written by Claude Code (Anthropic) at the operator’s request.</p>
+<p>The conjecture, the proofs and the figure were written with Claude Code.</p>
+<p>The operator is responsible for them.</p>
+<p>Claude is not an author.</p>
+
+<h2 id="changes">When this page changes</h2>
+<p>When this page changes, the date at its foot changes.</p>
+<p>Earlier versions remain in the <a href="https://github.com/cpsbvbng26-dotcom/trinity-operator/commits/main/site">history</a> of the public repository.</p>
+
+<h2 id="articles">Articles quoted</h2>
+<p>The SHA-256 is of the UTF-8 text of the whole article in the copy. For a cut article, the value of the whole is given.</p>
+<table id="legal-statute-table">
+<thead><tr><th>Statute</th><th>Article</th><th>Law ID</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>消費者契約法</td><td>第8条</td><td><code>412AC0000000061</code></td><td><code>e448b8aeb7b5a1e82040051acc71a04a083dfd3ff1b40fa48183e7b250cf1820</code></td></tr>
+<tr><td>消費者契約法</td><td>第10条</td><td><code>412AC0000000061</code></td><td><code>6f5fe99fd6dbb784e161b4ba0161b34dbb498a624c3205f7eed444f029970c51</code></td></tr>
+<tr><td>著作権法</td><td>第13条</td><td><code>345AC0000000048</code></td><td><code>1ab0df8c056c46acb67ede3b8d3c7497631a8406cb4a775f4d9eee9aa6d16ce5</code></td></tr>
+<tr><td>個人情報の保護に関する法律</td><td>第2条</td><td><code>415AC0000000057</code></td><td><code>dbb929584c0cc1037622a578c68615157e3e46dbc821526be1381d2de3a6e660</code></td></tr>
+<tr><td>不当景品類及び不当表示防止法</td><td>第5条</td><td><code>337AC0000000134</code></td><td><code>b92deb21db663911d5107867a0c058089c2c6eb82b35c57e9b6bd618ed2643f9</code></td></tr>
+<tr><td>民事訴訟法</td><td>第11条</td><td><code>408AC0000000109</code></td><td><code>b9967be9f0ed5984dc85ca051417756c44f58da96d9a00ef45b80526d0b75fb5</code></td></tr>
+</tbody>
+</table>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Takuya Nemoto · CC BY 4.0</span>
+    <span class="foot-links"><a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose">Contact</a> · <a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md">Disclaimer</a> · <span class="updated">Last changed <time datetime="2026-11-30">2026-11-30</time></span></span>
+  </div>
+</footer>
+
+</body>
+</html>

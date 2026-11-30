@@ -3,6 +3,7 @@ name: Wayback Machine に写しを残す
 # 手で起こすときだけ動く。作業環境からは web.archive.org に届かないので、GitHub の実行環境から Save Page Now に頼む。
 # 頼むのは、予想のサイト（https://golden-window-conjecture.vercel.app/）の site/sitemap.xml の頁のうち、READ に挙げた頁だけである。
 # READ の頁は、2026-11-24 に一頁ずつ全文を読み、運営者のほかの人の個人の情報も、消す求めの掛かりうるものも無いと決めた。
+# 利用・免責・個人情報の頁（legal.html・legal.ja.html）は、2026-11-30 に全文を読み、同じく無いと決めて足した。
 # Wayback Machine の写しは、こちらからは消せない。sitemap に READ に無い頁が入れば、その頁は頼まずに実行を落とす。
 # サイトの頁は PDF を張っていないので、PDF は頼まない（check_site.py が見る）。
 # 頼んだあと、その日付の写しが実際にあるかを確かめ、確かめられたものだけを「残った」として要約に出す。
@@ -33,6 +34,8 @@ jobs:
               "https://golden-window-conjecture.vercel.app/",
               "https://golden-window-conjecture.vercel.app/design-legal.html",
               "https://golden-window-conjecture.vercel.app/design-legal.ja.html",
+              "https://golden-window-conjecture.vercel.app/legal.html",
+              "https://golden-window-conjecture.vercel.app/legal.ja.html",
           ]
           locs = re.findall(r"<loc>([^<]+)</loc>", open("site/sitemap.xml", encoding="utf-8").read())
           unread = [u for u in locs if u not in READ or not u.startswith(BASE)]
