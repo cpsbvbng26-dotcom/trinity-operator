@@ -409,6 +409,17 @@ case("日本語の法的な扱いの頁から、写した帯を外す", "site/de
      '<header>\n  <svg class="gw-band"', '<header>\n  <svg class="gw-band-x"', CS)
 case("紙で帯と渦を刷る", "site/index.html",
      "  .gw-band, .hero .gw-seal, .hero::after { display: none; }", "  .hero::after { display: none; }", CS)
+# 2026-12-01。渦の版（墨の地・金の枠・目）、窓を印した仕切りの線、渦を引く動き。
+case("渦の目を、正方形を切り取る操作の極限から外す", "site/index.html",
+     '<path d="M26.04 117.08a1.6 1.6', '<path d="M26.54 117.08a1.6 1.6', CS)
+case("渦の版の余白を、横と縦で違える", "site/index.html",
+     '<g transform="translate(9 9)">', '<g transform="translate(9 10)">', CS)
+case("仕切りの線の金の区間を、窓の上端から外す", "site/index.html",
+     "var(--gw-gold) 61.8034% 66.6667%, transparent 66.6667%)", "var(--gw-gold) 61.8034% 66.0000%, transparent 66.0000%)", CS)
+case("渦を引く動きを、動きを許す設定の外に出す", "site/index.html",
+     "@keyframes gw-draw { to { stroke-dashoffset: 0; } }", "@keyframes gw-draw { to { stroke-dashoffset: 0; } }\n.hero .gw-seal { animation: gw-lit 1s; }", CS)
+case("渦の円弧の長さを 1 と数えるのをやめる", "site/index.html",
+     ' pathLength="1"/>', '/>', CS)
 
 # 2026-11-24。IndexNow。鍵のファイル、ワークフローが見る sitemap、知らせる先を壊す。
 INDEXNOW_KEY = "16529c1323fad834c26ee0393e5f50b8"
