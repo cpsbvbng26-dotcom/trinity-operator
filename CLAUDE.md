@@ -229,3 +229,9 @@ sitemap に頁を足すときは、その頁を読んでから `READ` に足す�
 同じロゴを画素にしたもので、手で置いてある。検索結果のアイコンに SVG を読まない場合のため。
 ブラウザで 960 px に描き、半分ずつ縮めて作った。
 ロゴを変えたら、こちらも描き直す。
+`site/legal.html`・`site/legal.ja.html`（2026-11-30）は利用・免責・個人情報の頁で、手で置いたもの（生成物ではない）。
+cpsbvbng26-dotcom の DISCLAIMER.md をこのサイトに当てはめたもので、食い違えば DISCLAIMER.md が正。頁は契約ではないので、裁判所を定めない。
+条の文は `verification/legal-statutes.json`（cpsbvbng26-dotcom の `verification/statutes.json` の正本の写し）からだけ写す。記憶から書かない。
+約束の文・SNS の節の五文・名乗る数・トップの頁の台本とホストの設定の事実は、`check_site.py` の 18 が固めている。弱めない。
+SNS の節は、SNS の名もリンクも置かない（2026-11-30 に利用者が求めた「SNS だけは緩い」の断り）。
+頁を変えたら、頁の末尾の日付と `check_site.py` の `LEGAL_UPDATED` を一緒に改める。トップの頁からは、researcher-profile の `golden-window.site.json` のナビ「Legal」がつなぐ。
