@@ -457,6 +457,33 @@ case("sitemap.xml に、サイトに無い所在の頁を入れる", "site/sitem
 case("英語の法的な扱いの頁の部品の表から、サイトに無い所在の頁の行を落とす", "site/design-legal.html",
      "<tr><td>Page for missing addresses</td><td><code>404.html</code></td>", "<tr><td>Page for missing addresses</td><td><code>missing.html</code></td>", CS)
 
+print("\n8g. 2026-11-30 に足した検査を壊す（利用・免責・個人情報の頁と、SNS の断り）")
+LG, LGJ = "site/legal.html", "site/legal.ja.html"
+case("日本語の頁で、民事訴訟法第11条の文を一語変える", LGJ,
+     "当事者は、第一審に限り、合意により", "当事者は、第一審に限らず、合意により", CS)
+case("条の写しの SHA-256 を一桁変える", "verification/legal-statutes.json",
+     '"sha256": "b9967be9f0ed5984', '"sha256": "b9967be9f0ed5985', CS)
+case("日本語の頁で、引いたところの数を一つ多く名乗る", LGJ,
+     '<span id="legal-quote-count">7</span>', '<span id="legal-quote-count">8</span>', CS)
+case("英語の頁の SNS の節から、サイトの記載が正だという一文を消す", LG,
+     "<p>Where a social media post and this site differ, this site prevails.</p>\n", "", CS)
+case("日本語の頁の SNS の節で、法令を守るという一文を緩める", LGJ,
+     "緩いのは確かめの厳密さのことで、法令は SNS でも守ります。", "緩いのは確かめの厳密さのことです。", CS)
+case("日本語の頁の SNS の節に、SNS の名を書く", LGJ,
+     "<p>SNS だけは、緩く運用しています。</p>", "<p>SNS だけは、緩く運用しています。X もそうです。</p>", CS)
+case("英語の頁で、裁判所を定めないという一文を、宇都宮の裁判所を定める文に替える", LG,
+     "<p>This page names no court.</p>", "<p>This page names the Utsunomiya District Court.</p>", CS)
+case("英語の頁で、Cookie を書かないという一文を弱める", LG,
+     "The pages\u2019 code writes no cookies,", "The pages\u2019 code writes few cookies,", CS)
+case("英語の頁で、配色の鍵の名を台本と違えて書く", LG,
+     "<code>researcher-profile-theme</code>", "<code>theme</code>", CS)
+case("日本語の頁に、勧めの語を混ぜる", LGJ,
+     "<p>ブラウザでサイトのデータを消すと、これも消えます。</p>", "<p>消すときは、ブラウザでサイトのデータを消してください。</p>", CS)
+case("sitemap.xml から、日本語の利用・免責・個人情報の頁を落とす", "site/sitemap.xml",
+     "  <url>\n    <loc>https://golden-window-conjecture.vercel.app/legal.ja.html</loc>\n  </url>\n", "", CS)
+case("トップの頁のナビから、利用・免責・個人情報の頁への道を外す", "site/index.html",
+     '      <a href="./legal.html">Legal</a>\n', "", CS)
+
 print("\n9. 名乗っている壊し方の数が、実際の数と合う")
 with io.open(os.path.abspath(__file__), encoding="utf-8") as fh:
     BREAKS = len(re.findall(r"^case\(", fh.read(), re.M))
