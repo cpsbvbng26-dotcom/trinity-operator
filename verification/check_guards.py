@@ -503,6 +503,21 @@ case("sitemap.xml から、日本語の利用・免責・個人情報の頁を�
 case("トップの頁のナビから、利用・免責・個人情報の頁への道を外す", "site/index.html",
      '      <a href="./legal.html">Legal</a>\n', "", CS)
 
+# 2026-12-01。図解（check_site.py の 19）。
+IX = "site/index.html"
+case("結果の地図で、窓の帯の左端を 1/φ からずらす", IX,
+     'data-region="2" data-from="0.618034"', 'data-region="2" data-from="0.620000"', CS)
+case("結果の地図の窓の帯から、命題 8 を抜く", IX,
+     ">Props. 6・8・9</text>", ">Props. 6・9</text>", CS)
+case("ノートの表で、命題 9 を proved でなくする", "games/README.md",
+     "and runs from 0 to 1 across the interval | proved |", "and runs from 0 to 1 across the interval | open |", CS)
+case("次元の点の値を 1e-5 ずらす", IX,
+     'data-delta="0.63" data-s="0.608610"', 'data-delta="0.63" data-s="0.608620"', CS)
+case("次元の点に書いた n を替える", IX,
+     "s = 0.608610（n ∈ {1, 5}）", "s = 0.608610（n ∈ {1, 6}）", CS)
+case("次元の図の下の説明を空にする", IX,
+     '<figcaption id="dg-gw-dim-c">Filled points:', '<figcaption id="dg-gw-dim-c"></figcaption><p hidden>Filled points:', CS)
+
 print("\n9. 名乗っている壊し方の数が、実際の数と合う")
 with io.open(os.path.abspath(__file__), encoding="utf-8") as fh:
     BREAKS = len(re.findall(r"^case\(", fh.read(), re.M))
