@@ -1049,6 +1049,27 @@ check("二つの言語の頁が、同じ条を同じ順で、同じ数だけ引�
       bool(re.findall(LQ_RE, read(LEGAL_PAGES[0])))
       and re.findall(LQ_RE, read(LEGAL_PAGES[0])) == re.findall(LQ_RE, read(LEGAL_PAGES[1])))
 
+# 2026-12-01。利用者が求めた、同姓同名の別の方と見分ける一文。どの頁の下の欄にも、その頁の言葉で一つだけ置く。
+# 文は運営者のどのサイトでも一字一句同じ（cpsbvbng26-dotcom の check_ecosystem.js が五つのサイトで見る）。
+# ORCID の記録への道を付ける。404.html だけは外へつながない決めがあるので、文だけを置く。
+SAME_NAME = {
+    "ja": "このサイトの根本卓哉は、ORCID 0009-0000-1406-0547 の根本卓哉です。同姓同名の別の方とは関係がありません。",
+    "en": "The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.",
+}
+same_bad = []
+for name in sorted(os.listdir(os.path.join(ROOT, "site"))):
+    if not name.endswith(".html"):
+        continue
+    page = read(name)
+    lang = (re.search(r'<html lang="([a-z]+)"', page) or [None, ""])[1]
+    foot = (re.search(r"<footer>([\s\S]*?)</footer>", page) or [None, ""])[1]
+    spans = re.findall(r'<span class="same-name">([\s\S]*?)</span>', foot)
+    link = 'href="https://orcid.org/0009-0000-1406-0547"' in (spans[0] if spans else "")
+    if len(spans) != 1 or re.sub(r"<[^>]+>", "", spans[0]) != SAME_NAME.get(lang) or link == (name == "404.html"):
+        same_bad.append(name)
+check("どの頁の下の欄にも、同姓同名を見分ける一文が、その頁の言葉で一つだけあり、404.html のほかは ORCID の記録への道を持つ",
+      not same_bad, repr(same_bad))
+
 print("\n19. 図解（結果の地図と、窓の中の次元の曲線）")
 # 2026-12-01。トップの頁に、δ の区間ごとの結果の地図と、次元の曲線の二つの図を置いた。
 # どちらも researcher-profile の diagrams.js がデータから描く SVG で、生成物である。

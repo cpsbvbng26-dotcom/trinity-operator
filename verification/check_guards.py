@@ -470,6 +470,14 @@ case("英語の法的な扱いの頁の部品の表から、サイトに無い�
 
 print("\n8g. 2026-11-30 に足した検査を壊す（利用・免責・個人情報の頁と、SNS の断り）")
 LG, LGJ = "site/legal.html", "site/legal.ja.html"
+case("日本語の利用の頁から、同姓同名を見分ける一文を外す", LGJ,
+     '    <span class="same-name">このサイトの根本卓哉は、', '    <span class="x">このサイトの根本卓哉は、', CS)
+case("トップの頁の同姓同名の一文を一語変える", "site/index.html",
+     "and is unrelated to anyone else of the same name.", "and is unrelated to anyone of the same name.", CS)
+case("英語のデザインの頁の同姓同名の一文から、ORCID の記録への道を外す", "site/design-legal.html",
+     '<a href="https://orcid.org/0009-0000-1406-0547">ORCID 0009-0000-1406-0547</a>, and is unrelated', 'ORCID 0009-0000-1406-0547, and is unrelated', CS)
+case("404.html の同姓同名の一文に、外へつながる道を足す", "site/404.html",
+     "holder of ORCID 0009-0000-1406-0547,", 'holder of <a href="https://orcid.org/0009-0000-1406-0547">ORCID 0009-0000-1406-0547</a>,', CS)
 case("日本語の頁で、民事訴訟法第11条の文を一語変える", LGJ,
      "当事者は、第一審に限り、合意により", "当事者は、第一審に限らず、合意により", CS)
 case("条の写しの SHA-256 を一桁変える", "verification/legal-statutes.json",
