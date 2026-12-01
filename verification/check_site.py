@@ -1049,6 +1049,64 @@ check("二つの言語の頁が、同じ条を同じ順で、同じ数だけ引�
       bool(re.findall(LQ_RE, read(LEGAL_PAGES[0])))
       and re.findall(LQ_RE, read(LEGAL_PAGES[0])) == re.findall(LQ_RE, read(LEGAL_PAGES[1])))
 
+print("\n19. 図解（結果の地図と、窓の中の次元の曲線）")
+# 2026-12-01。トップの頁に、δ の区間ごとの結果の地図と、次元の曲線の二つの図を置いた。
+# どちらも researcher-profile の diagrams.js がデータから描く SVG で、生成物である。
+# 帯の区切りと命題がノート（games/README.md）の表と同じこと、点の次元が、点に書いた n から
+# Σ δ^(ns) = 1 の根を解き直した値と同じことを、ここで確かめる。
+PHI = (1 + 5 ** 0.5) / 2
+dg_svgs = dict(re.findall(r'<svg [^>]*data-diagram="(dg-gw-[a-z]+)"[^>]*>(.*?)</svg>', html, re.S))
+check("トップの頁に、結果の地図と次元の曲線の二つの図がある", sorted(dg_svgs) == ["dg-gw-dim", "dg-gw-regions"], repr(sorted(dg_svgs)))
+regions = re.findall(r'<rect class="dg-(?:band|win)" [^>]*data-region="(\d)" data-from="([\d.]+)" data-to="([\d.]+)"/>',
+                     dg_svgs.get("dg-gw-regions", ""))
+want_cut = [0.45, 0.5, 1 / PHI, 2 / 3, 0.75]
+check("結果の地図の帯が四つで、区切りが 1/2・1/φ・2/3 にある",
+      len(regions) == 4 and all(abs(float(regions[i][1]) - want_cut[i]) < 1e-6 and abs(float(regions[i][2]) - want_cut[i + 1]) < 1e-6
+                                for i in range(len(regions))), repr(regions))
+props = re.findall(r'<text class="dg-h"[^>]*>Props?\. ([\d・]+)</text>', dg_svgs.get("dg-gw-regions", ""))
+notes = io.open(os.path.join(ROOT, "games", "README.md"), encoding="utf-8").read()
+proved = set(re.findall(r"^\| Proposition (\d+) \|[^\n]*\| proved \|$", notes, re.M))
+check("結果の地図の帯の命題が、左から 4・5・6 と 8 と 9・5 で、どれもノートの表で proved",
+      props == ["4", "5", "6・8・9", "5"] and all(n in proved for p_ in props for n in p_.split("・")), repr(props))
+win_row = re.search(r"^\| Proposition 6 \| inside the window 1/φ < δ < 2/3,", notes, re.M)
+check("窓の帯（1/φ から 2/3）が、ノートの命題 6 の窓と同じ区間", win_row is not None and len(regions) == 4
+      and regions[2][0] == "2" and 'class="dg-win"' in dg_svgs.get("dg-gw-regions", ""))
+
+
+def dg_root(delta, ns):
+    lo, hi = 1e-9, 1.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if sum(delta ** (n * mid) for n in ns) > 1:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+pts = re.findall(r'<circle class="dg-pt" cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" data-delta="([\d.]+)" data-s="([\d.]+)">'
+                 r"<title>δ = [\d.]+: s = [\d.]+（n ∈ \{([\d, ]+)\}）</title>", dg_svgs.get("dg-gw-dim", ""))
+bad_pts = [d for _, _, d, s_, ns in pts if abs(dg_root(float(d), [int(x) for x in ns.split(",")]) - float(s_)) > 5e-6]
+check("次元の点ごとに、点に書いた n から Σ δ^(ns) = 1 の根を解き直すと、点の値と 5e-6 以内で合う（%d 点）" % len(pts),
+      len(pts) >= 5 and not bad_pts, ", ".join(bad_pts))
+ds = [float(d) for _, _, d, _, _ in pts]
+ss = [float(s_) for _, _, _, s_, _ in pts]
+check("次元の点が窓の中にあり、δ とともに増える（命題 9）",
+      bool(pts) and all(1 / PHI < d < 2 / 3 for d in ds) and all(b > a for a, b in zip(ds, ds[1:])) and all(b > a for a, b in zip(ss, ss[1:])))
+check("次元の点の高さが、値どおりに描かれている（0 が y = 250、1 が y = 26）",
+      bool(pts) and all(abs(float(cy) - (250 - 224 * float(s_))) < 0.06 for _, cy, _, s_, _ in pts))
+sib = os.path.join(os.path.dirname(ROOT), "golden-window-resolution", "figshare", "dataset", "prop9_dimension.csv")
+if os.path.exists(sib):
+    rows = {r.split(",")[0]: r.split(",")[1] for r in io.open(sib, encoding="utf-8").read().split("\n")[1:] if r}
+    check("次元の点の値が、隣の golden-window-resolution の Figshare の表と同じ",
+          bool(pts) and all(rows.get(d) == s_ for _, _, d, s_, _ in pts), repr([(d, rows.get(d)) for _, _, d, _, _ in pts][:2]))
+for fid in ("dg-gw-regions", "dg-gw-dim"):
+    cap = re.search(r'<figcaption id="%s-c">([^<]{40,})</figcaption>' % fid, html)
+    check("%s：図が題を名乗り、図の下の説明と aria-describedby で結ばれ、横に送る枠にキーボードで届く" % fid,
+          cap is not None and re.search(r'<svg [^>]*role="img" aria-label="[^"]{12,}" aria-describedby="%s-c" data-diagram="%s">' % (fid, fid), html) is not None
+          and ('<div class="dg-scroll" tabindex="0" role="region" aria-labelledby="%s-c">' % fid) in html)
+check("次元の図の下の説明が、描いた点の数を名乗る", ("at %d values of δ" % len(pts)) in html)
+
 print("\n" + "-" * 58)
 if failures:
     print("%d 件が通り、%d 件が通りませんでした。" % (passed, len(failures)))

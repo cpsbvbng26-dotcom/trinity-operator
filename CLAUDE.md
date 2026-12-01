@@ -233,5 +233,7 @@ sitemap に頁を足すときは、その頁を読んでから `READ` に足す�
 cpsbvbng26-dotcom の DISCLAIMER.md をこのサイトに当てはめたもので、食い違えば DISCLAIMER.md が正。頁は契約ではないので、裁判所を定めない。
 条の文は `verification/legal-statutes.json`（cpsbvbng26-dotcom の `verification/statutes.json` の正本の写し）からだけ写す。記憶から書かない。
 約束の文・SNS の節の五文・名乗る数・トップの頁の台本とホストの設定の事実は、`check_site.py` の 18 が固めている。弱めない。
+トップの頁の二つの図（結果の地図・次元の曲線、2026-12-01）は researcher-profile の `diagrams.js` が描く生成物である。
+帯の区切りと命題がノートの表と、点の次元が点に書いた n から解き直した根と同じことを、`check_site.py` の 19 が見る。
 SNS の節は、SNS の名もリンクも置かない（2026-11-30 に利用者が求めた「SNS だけは緩い」の断り）。
 頁を変えたら、頁の末尾の日付と `check_site.py` の `LEGAL_UPDATED` を一緒に改める。トップの頁からは、researcher-profile の `golden-window.site.json` のナビ「Legal」がつなぐ。
