@@ -410,7 +410,9 @@ check("トップの頁の画像の要素は、ロゴの一つだけ",
 # ロゴの中身。題と長方形だけで組み、文字も書体も持たない。
 svg_tags = re.findall(r"<([a-zA-Z][\w:-]*)", svg)
 rects = svg_tags.count("rect")
-check("ロゴ（favicon.svg）の要素が svg・title・rect だけ", set(svg_tags) <= {"svg", "title", "rect"}, ",".join(sorted(set(svg_tags))))
+# 2026-12-07 に、ロゴを竜と剣の紋章に替えた。紋章は道（path）と群（g）と長方形で組む。字も書体も外への参照も持たない。
+check("ロゴ（favicon.svg）の要素が svg・title・path・g・rect だけで、字も外への参照も持たない",
+      set(svg_tags) <= {"svg", "title", "path", "g", "rect"} and not re.search(r"href|<text|<image|font", svg), ",".join(sorted(set(svg_tags))))
 
 
 def span(page, ident):
@@ -539,7 +541,7 @@ for name in DESIGN_PAGES:
                     "e-Gov 法令 API から 2026-11-22 に取り寄せた写しのとおりに引きます。",
                     "登録の有無を、特許庁の記録で確かめてはいません。", "似たものが無いかは、確かめていません。",
                     "運営者が、この法の「事業者」に当たるかどうかは、条の文からは決まりません。",
-                    "窓の枠の中に、穴を挟んで二つに分かれる帯を三段重ねた図", "部品を変えたら、この頁と検査を同じ PR で直します。"],
+                    "紺の盾の中で、後ろ脚で立つ竜が、前脚で剣を握る紋章", "部品を変えたら、この頁と検査を同じ PR で直します。"],
              "en": ["It is not legal advice.", "No lawyer has reviewed this page.",
                     "Articles are quoted as fetched from the e-Gov law API on 2026-11-22.",
                     "The English after it is a summary, not a translation.",
@@ -559,7 +561,7 @@ for name in DESIGN_PAGES:
         check(tag + "障害者差別解消法を、初めに正式の名で書く",
               first > 0 and body_txt.find(LAW_TITLE + "（以下、障害者差別解消法）") == first - len(LAW_TITLE + "（以下、"))
         check(tag + "ロゴの作りの説明が、README と同じ語で書く",
-              "ロゴ（`site/favicon.svg`）は、窓の枠の中に、穴を挟んで二つに分かれる帯を三段重ねた図です。" in README_TXT)
+              "ロゴ（`site/favicon.svg`）は、紺の盾の中で、後ろ脚で立つ竜が前脚で剣を握る紋章です。" in README_TXT)
     check(tag + "許諾が、README のライセンスの表のとおり（頁は CC BY 4.0、そのほかは MIT）",
           "| [`site/`](site/) の頁 | CC BY 4.0 | 頁の末尾の表示。" in README_TXT and "| 全体（次の行以降を除く） | MIT |" in README_TXT
           and bool(part_rows) and all(r == ({"ja": "頁の末尾の表示により CC BY 4.0", "en": "CC BY 4.0, by the notice at its foot"}[lang]
@@ -692,8 +694,9 @@ check("帯・渦・飾りが、長方形と道だけで描かれ、字も外へ�
       bool(deco) and all(set(re.findall(r"<([a-zA-Z]+)", d)) <= {"svg", "g", "rect", "path"} and 'aria-hidden="true"' in d
                          and not re.search(r"href|https?:|<text|font", d) for d in deco))
 
-# ロゴの二色。favicon.svg の地（rx を持つ長方形の塗り）と枠（stroke）の色と同じで、明暗どちらでも同じ一組だけを置く。
-logo_ink = re.search(r'<rect width="48" height="48" rx="\d+" fill="(#[0-9A-Fa-f]{6})"/>', svg)
+# 意匠の二色。favicon.svg の紋章の、竜の縁取り（太さ 2.2 の線）と盾の縁（最初の線）の色と同じで、明暗どちらでも同じ一組だけを置く。
+# 2026-12-06 までは、ロゴの地（rx を持つ長方形の塗り）と枠の色と突き合わせていた。
+logo_ink = re.search(r'stroke="(#[0-9A-Fa-f]{6})" stroke-width="2.2"', svg)
 logo_gold = re.search(r'stroke="(#[0-9A-Fa-f]{6})"', svg)
 # 紙の段は二色を #000 に替えるが、六桁の値だけを拾うので、ここには入らない。
 gw_tok = re.findall(r"--gw-(ink|gold):\s*(#[0-9a-fA-F]{6});", css)
@@ -704,10 +707,12 @@ check("意匠の色（--gw-ink・--gw-gold）が、ロゴ（favicon.svg）の墨
 gw = dict((k, v) for k, v in gw_tok)
 r_gold = ratio(gw["gold"], gw["ink"]) if "gold" in gw and "ink" in gw else 0
 check("帯の金と墨の比が 3:1 以上（字でない図形）", r_gold >= 3, "%.2f:1" % r_gold)
-bars = sorted({float(w) for w in re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="6"', svg)}, reverse=True)
-check("ロゴの帯の段の比は 0.38 に丸めた 1/φ² で、意匠は丸めない 1/φ² を使う",
-      len(bars) == 3 and all(round(bars[i + 1] / bars[i], 2) == 0.38 for i in range(2)) and abs(0.38 - KEEP) < 0.005,
-      ", ".join("%.4g" % b for b in bars))
+# 2026-12-06 までは、ロゴの帯の段の比（0.38 に丸めた 1/φ²）をここで見ていた。2026-12-07 にロゴを紋章に替え、帯の段は無くなった。
+# 紋章は、頁と画像の重さの上限のため濃淡を持たない。盾は一つで、縁の太さは 9、格子は 240 である。
+check("ロゴは平らな紋章で、濃淡を持たず、240 の格子に盾を一つだけ持つ",
+      "linearGradient" not in svg and 'viewBox="0 0 240 240"' in svg
+      and len(re.findall(r'<path d="M30 22H210V112[^"]*" fill="#[0-9A-Fa-f]{6}" stroke="#[0-9A-Fa-f]{6}" stroke-width="9"', svg)) == 1,
+      "濃淡あり" if "linearGradient" in svg else "")
 check("紙では、帯と渦を刷らない",
       re.search(r"@media print \{[^@]*\.gw-band, \.hero \.gw-seal, \.hero::after \{ display: none; \}", css) is not None)
 copies = []
