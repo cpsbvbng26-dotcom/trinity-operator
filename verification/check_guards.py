@@ -359,7 +359,7 @@ case("表に挙げた画像のファイルを消す", "site/apple-touch-icon.png
 case("英語の頁で、favicon.ico の中の大きさを違えて書く", "site/design-legal.html",
      '<span id="ico-sizes">16, 32, 48</span>', '<span id="ico-sizes">16, 32, 64</span>', CS)
 case("日本語の頁で、ロゴの長方形の数を違えて書く", "site/design-legal.ja.html",
-     '<span id="logo-rects">9</span>', '<span id="logo-rects">8</span>', CS)
+     '<span id="logo-rects">1</span>', '<span id="logo-rects">2</span>', CS)
 case("英語の頁で、配色の比の最小を一目盛り上げて書く", "site/design-legal.html",
      '<span id="min-ratio">4.54</span>', '<span id="min-ratio">4.55</span>', CS)
 case("日本語の頁で、淡い文字の色をトップの頁と違える", "site/design-legal.ja.html",
