@@ -162,11 +162,11 @@ footer { border-top: 2px solid var(--gw-gold); }
 <tr><td>利用・免責・個人情報の頁（英語）</td><td><code>legal.html</code></td><td>手で置いた頁です。2026-11-30 に Claude Code（Anthropic）が書きました。配色の値と帯と飾りは、この頁から写しています。</td><td>頁の末尾の表示により CC BY 4.0</td><td><code>check_site.py</code> が、配色の値がこの頁と同じことと、引いた条の文と、責任・個人情報・裁判所・SNS についての文と、名乗る数を見ます。</td></tr>
 <tr><td>利用・免責・個人情報の頁（日本語）</td><td><code>legal.ja.html</code></td><td>英語の頁と同じ日に、同じ作り方で置きました。</td><td>頁の末尾の表示により CC BY 4.0</td><td>英語の頁と同じです。</td></tr>
 <tr><td>見つからない所在の頁</td><td><code>404.html</code></td><td>手で置いた頁です。2026-11-25 に Claude Code（Anthropic）が書きました。サイトに無い所在には、Vercel がこの頁を状態 404 で返します。頁がないことだけを英語と日本語で書き、トップの頁へつなぎます。配色の値と帯と飾りは、トップの頁から写しています。</td><td>頁の末尾の表示により CC BY 4.0</td><td><code>check_site.py</code> が、配色の値と帯と飾りがトップの頁と同じことと、索引に載せないことと、トップの頁にだけつなぐことを見ます。</td></tr>
-<tr><td>ロゴ</td><td><code>favicon.svg</code></td><td>2026-10-26 に Claude Code（Anthropic）が描きました。窓の枠の中に、穴を挟んで二つに分かれる帯を三段重ねた図です。長方形 <span id="logo-rects">9</span> 個だけで組み、文字も書体も使っていません。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が、中身が題と長方形だけであることと、長方形の数と、外から何も読まないことを見ます。</td></tr>
-<tr><td>ロゴの画素の版</td><td><code>favicon.ico</code></td><td>同じロゴを、ブラウザで 960 px に描き、半分ずつ縮めて作りました（2026-10-30）。<span id="ico-sizes">16・32・48</span> px の三枚が入っています。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が三枚の大きさを見ます。</td></tr>
+<tr><td>ロゴ</td><td><code>favicon.svg</code></td><td>2026-10-26 に Claude Code（Anthropic）が描き、2026-12-07 に描き直しました。紺の盾の中で、後ろ脚で立つ竜が、前脚で剣を握る紋章です。道と、長方形 <span id="logo-rects">1</span> 個で組み、文字も書体も使っていません。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が、中身が題と道と長方形だけであることと、長方形の数と、外から何も読まないことを見ます。</td></tr>
+<tr><td>ロゴの画素の版</td><td><code>favicon.ico</code></td><td>同じロゴを、ブラウザで 960 px に描き、半分ずつ縮めて作りました（2026-10-30、2026-12-07 に描き直し）。頁と画像の重さの上限のため、色の数を減らしています。<span id="ico-sizes">16・32・48</span> px の三枚が入っています。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が三枚の大きさを見ます。</td></tr>
 <tr><td>ロゴの画素の版</td><td><code>favicon-192.png</code></td><td>同じ作り方で、<span id="size-favicon-192.png">192</span> px の正方形です。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が大きさを見ます。</td></tr>
 <tr><td>ロゴの画素の版</td><td><code>apple-touch-icon.png</code></td><td>同じ作り方で、<span id="size-apple-touch-icon.png">180</span> px の正方形です。角を丸めていません。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が大きさを見ます。</td></tr>
-<tr><td>共有したときのカードの画像</td><td><code>og.png</code></td><td><code>favicon.svg</code> を、角を丸めずに <span id="size-og.png">600</span> px の正方形で描いた PNG です（2026-10-26）。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が大きさを見ます。</td></tr>
+<tr><td>共有したときのカードの画像</td><td><code>og.png</code></td><td><code>favicon.svg</code> を、紺の正方形の地に置いて、<span id="size-og.png">300</span> px の正方形で描いた PNG です（2026-12-07）。</td><td>リポジトリの LICENSE により MIT</td><td><code>check_site.py</code> が大きさを見ます。</td></tr>
 </tbody>
 </table>
 <p id="others"><code>site/</code> にあるファイルは <span id="file-count">15</span> 個です。表に挙げた <span id="part-count">11</span> 個のほかは、<code>robots.txt</code>・<code>sitemap.xml</code>・<code>vercel.json</code>・<code>16529c1323fad834c26ee0393e5f50b8.txt</code>（IndexNow の鍵）で、見た目の部品ではありません。</p>
@@ -230,6 +230,7 @@ footer { border-top: 2px solid var(--gw-gold); }
 <p>ほかの人の登録商標・登録意匠・商品等表示・商品の形態と、このサイトの名・ロゴ・画面を、登録の記録や検索で突き合わせてはいません。</p>
 <p>似たものが無いかは、確かめていません。</p>
 <p>確かめてあるのは、作った記録です。ロゴを置いたコミット（<code>b26c15b</code>）の説明は、窓の枠の中に、穴を挟んで二つに分かれる帯を三段重ねた図だと書いています。</p>
+<p>2026-12-07 に、ロゴを竜と剣の紋章に替えました。紋章の形は、作者のサイトのロゴと同じ数から描いています（researcher-profile の <code>design.js</code>）。</p>
 
 <h2 id="access">見やすさ</h2>
 <p>障害を理由とする差別の解消の推進に関する法律（以下、障害者差別解消法）の第2条は、次のとおりです。第七号だけを切り出しました。</p>
