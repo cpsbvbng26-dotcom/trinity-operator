@@ -174,8 +174,8 @@ footer { border-top: 2px solid var(--gw-gold); }
 <thead><tr><th>部品</th><th>作り方と出所</th><th>権利と許諾</th></tr></thead>
 <tbody>
 <tr><td>図</td><td>トップの頁の中の台本が、閲覧者のブラウザで、命題 5 と 6 の漸化式から描きます。何も取りに行きません。</td><td>トップの頁の一部です。</td></tr>
-<tr><td>配色</td><td>頁の中の CSS の変数です。明るい側と暗い側の二組があります。2026-11-23 から、面に高さを付ける影と、左上からのごく薄い光も、同じ二組に置いています。ロゴの二色（墨 <code>#161a23</code>・金 <code>#c9a13b</code>）も変数に置いています。明暗どちらでも同じ値です。</td><td>それぞれの頁の一部です。</td></tr>
-<tr><td>飾り</td><td>頁の上端の帯、トップの頁の右肩の渦、見出しの下の小さな飾りです（2026-11-23 から）。researcher-profile の <code>golden-window-design.js</code> が、長方形と道（直線と円弧）だけで、数をどれも φ から計算して SVG に描きます。帯と飾りは、ロゴの作り方を繰り返したものです。区間の両端の二つを、長さの 1/φ² ずつ残します。2026-12-01 から、渦は墨の地の版に置き、金の細い枠で囲み、渦の目に金の小さな円を置いています。節の間の仕切りの線は、幅の 1/φ から 2/3 までの窓の区間だけを金にしています。飾りであって、集合 T_δ の図ではありません。この頁の帯と題の下の飾りは、トップの頁から写しています。</td><td>それぞれの頁の一部です。</td></tr>
+<tr><td>配色</td><td>頁の中の CSS の変数です。明るい側と暗い側の二組があります。2026-11-23 から、面に高さを付ける影と、左上からのごく薄い光も、同じ二組に置いています。2026-12-06 までのロゴの二色（墨 <code>#161a23</code>・金 <code>#c9a13b</code>）も変数に置いています。明暗どちらでも同じ値です。いまの紋章の色は、ロゴのファイル（<code>favicon.svg</code>）の中にあります。</td><td>それぞれの頁の一部です。</td></tr>
+<tr><td>飾り</td><td>頁の上端の帯、トップの頁の右肩の渦、見出しの下の小さな飾りです（2026-11-23 から）。researcher-profile の <code>golden-window-design.js</code> が、長方形と道（直線と円弧）だけで、数をどれも φ から計算して SVG に描きます。帯と飾りは、2026-12-06 までのロゴの作り方を繰り返したものです。区間の両端の二つを、長さの 1/φ² ずつ残します。2026-12-01 から、渦は墨の地の版に置き、金の細い枠で囲み、渦の目に金の小さな円を置いています。節の間の仕切りの線は、幅の 1/φ から 2/3 までの窓の区間だけを金にしています。飾りであって、集合 T_δ の図ではありません。この頁の帯と題の下の飾りは、トップの頁から写しています。</td><td>それぞれの頁の一部です。</td></tr>
 <tr><td>配置</td><td>頁の中の CSS です。</td><td>それぞれの頁の一部です。</td></tr>
 <tr><td>書体</td><td>書体のファイルを配っていません。頁は <code>@font-face</code> を持たず、<code>font-family</code> で書体の名を並べるだけです。どの書体で描かれるかは、閲覧者の端末が決めます。</td><td>このサイトは書体のファイルを持っていません。</td></tr>
 <tr><td>外から読む素材</td><td>ありません。頁は、外から画像・書体・台本・様式を読みません。頁の CSP は <code>default-src 'none'</code> から始まります。</td><td>他人の素材を使っていません。</td></tr>
@@ -230,7 +230,7 @@ footer { border-top: 2px solid var(--gw-gold); }
 <p>ほかの人の登録商標・登録意匠・商品等表示・商品の形態と、このサイトの名・ロゴ・画面を、登録の記録や検索で突き合わせてはいません。</p>
 <p>似たものが無いかは、確かめていません。</p>
 <p>確かめてあるのは、作った記録です。ロゴを置いたコミット（<code>b26c15b</code>）の説明は、窓の枠の中に、穴を挟んで二つに分かれる帯を三段重ねた図だと書いています。</p>
-<p>2026-12-07 に、ロゴを竜と剣の紋章に替えました。紋章の形は、作者のサイトのロゴと同じ数から描いています（researcher-profile の <code>design.js</code>）。</p>
+<p>2026-12-07 に、ロゴを竜と剣の紋章に替えました。紋章の形は、作者のサイトのロゴと同じ数から描いています（researcher-profile の <code>design.js</code>）。紋章を描いたコミット（researcher-profile の <code>a488bfa</code> と <code>d0e3cda</code>）にも、字形・写真・他所の図案を使った跡はありません。</p>
 
 <h2 id="access">見やすさ</h2>
 <p>障害を理由とする差別の解消の推進に関する法律（以下、障害者差別解消法）の第2条は、次のとおりです。第七号だけを切り出しました。</p>
@@ -287,7 +287,7 @@ footer { border-top: 2px solid var(--gw-gold); }
 <footer>
   <div class="wrap foot">
     <span>© 2026 Takuya Nemoto · CC BY 4.0</span>
-    <span class="foot-links"><a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose">連絡</a> · <a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md">免責事項</a> · <span class="updated">最終更新 <time datetime="2026-11-30">2026-11-30</time></span></span>
+    <span class="foot-links"><a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose">連絡</a> · <a href="https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md">免責事項</a> · <span class="updated">最終更新 <time datetime="2026-12-10">2026-12-10</time></span></span>
     <span class="same-name">このサイトの根本卓哉は、<a href="https://orcid.org/0009-0000-1406-0547">ORCID 0009-0000-1406-0547</a> の根本卓哉です。同姓同名の別の方とは関係がありません。</span>
   </div>
 </footer>
