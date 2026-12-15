@@ -438,7 +438,7 @@ OSF への登録は、2026-11-12 に著者がいったん止めました。2026-
 決めごと 15 は、学部二年次以降の仕事を、学部一年次の成果の続きか修正に限っています。
 その頁は、何が続きに入り、何が新しい主題になるかを分けています。
 
-2026-12-03 に、所有者が数学の問題の集まり MathDB に、この予想の項目を置きました（<https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal>）。
+2026-12-03 に、所有者が数学の問題の集まり MathDB に、この予想の項目を置きました（<https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal>）。
 MathDB に項目があることは、数学としての正しさが確かめられたことを意味しません。
 
 予想だけを英語で載せたサイトを、[golden-window-conjecture.vercel.app](https://golden-window-conjecture.vercel.app/) に置いています。
