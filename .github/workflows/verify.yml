@@ -52,6 +52,13 @@ jobs:
         run: python3 verification/check_standard.py
       - name: 繰り返しゲームのノートの数値と命題
         run: python3 verification/check_games.py
+      # G3 の均衡集合の証書（定理 R8 の (2)）。標準ライブラリだけで、有理数のまま確かめる。
+      - name: G3 の証書を確かめる
+        run: python3 games/g3/check.py
+      - name: G3 の証書を壊して、落ちることを確かめる
+        run: python3 games/g3/check.py --break
+      - name: G3 の証書が生成器の出力と一字一句同じ
+        run: python3 games/g3/generate.py --check
       - name: 予想の英語サイト
         run: python3 verification/check_site.py
       - name: 札・図・例・開いている問題・版と DOI・依存・様式・件数

@@ -180,6 +180,7 @@ python3 verification/check_certificate.py  # 証書 51 項目
 python3 verification/check_roadmap.py      # 展望 81 項目
 python3 verification/check_citation.py     # 引用情報 30 項目
 python3 verification/check_games.py        # 繰り返しゲームのノート（games/）
+python3 games/g3/check.py                  # G3 の証書（--break で壊して確かめる）
 python3 verification/check_site.py         # 予想の英語サイト（site/）
 python3 verification/check_secrets.py      # 秘密情報と個人の連絡先
 python3 verification/check_docs.py         # 札・図・例・開いている問題・版と DOI・依存・様式・件数（要: 隣の trinity-infinity）
@@ -192,6 +193,9 @@ python3 verification/run_all.py            # CI の並びを verify.yml から�
 例を直したら `python3 examples/one_minute.py > examples/one_minute.txt` で作り直す。手で直さない。
 `games/scan.txt` は `games/scan.py` の出力を写した生成物である。走査を直したら
 `python3 games/scan.py > games/scan.txt` で作り直す。手で直さない。
+`games/g3/certificates/*.json` は `games/g3/generate.py` の出力で、生成物である。手で直さない。
+生成器を直したら `python3 games/g3/generate.py` で作り直す。CI の `generate.py --check` が、写しと出力のずれを止める。
+`games/g3/check.py` は `generate.py` を読み込まない。二本を独立に保つ。
 `games/PREREGISTRATION.md` は OSF の事前登録の下書きで、登録は利用者が行う。
 登録が済むまで `python3 games/scan.py --confirmatory` を回さない。結果を見てから計画を直せば、事前登録ではなくなる。
 `check_guards.py` に壊し方を足したら、README が名乗る「N 通り」も直す。数えて突き合わせている。
