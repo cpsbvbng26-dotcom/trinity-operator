@@ -12,6 +12,15 @@ and each certificate is a file that anyone can check again without solving a lin
 The certificates add no new discount factor to the theorem. They make the existing proof at
 the nine values checkable from files.
 
+## The paper
+
+The paper that describes these certificates was published on Hexagon on 2026-12-22:
+[`hexagon:2612.05764v1`](https://hexagonmath.org/2612.05764v1), *Exact Rational Certificates for
+the Equilibrium Payoff Set of the Trinity-Infinity Series II Game G3: A Generator--Checker
+Pipeline*. It passed moderation and has not been peer reviewed. It has no DOI. Its abstract still
+carries the placeholder "[DOI to be inserted at publication]" for a dataset of the certificates;
+no such dataset has been published.
+
 ## The model
 
 Payoffs are normalised. A profile is a ∈ {0,1}^3, where 1 means cooperate, and the stage
