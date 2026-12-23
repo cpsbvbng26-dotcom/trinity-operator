@@ -18,8 +18,15 @@ The paper that describes these certificates was published on Hexagon on 2026-12-
 [`hexagon:2612.05764v1`](https://hexagonmath.org/2612.05764v1), *Exact Rational Certificates for
 the Equilibrium Payoff Set of the Trinity-Infinity Series II Game G3: A Generator--Checker
 Pipeline*. It passed moderation and has not been peer reviewed. It has no DOI. Its abstract still
-carries the placeholder "[DOI to be inserted at publication]" for a dataset of the certificates;
-no such dataset has been published.
+carries the placeholder "[DOI to be inserted at publication]" for a dataset of the certificates.
+
+The dataset was published on Zenodo on 2026-12-22: DOI
+[10.5281/zenodo.25547586](https://doi.org/10.5281/zenodo.25547586) (all versions:
+10.5281/zenodo.25547585), version 1.0.0, CC BY 4.0. It holds the certificate files of this
+folder and a CSV table of the results. Each certificate file in it has the same MD5 and size as
+the file in `certificates/` at commit `98f1b2b` (checked on 2026-12-23). The generator and the
+checker are not in the dataset; they stay here, under MIT. The record's description does not
+disclose the use of language models; that disclosure is in the section below.
 
 ## The model
 
