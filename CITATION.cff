@@ -64,6 +64,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24033459"
     description: 版 1.0.0
+  - type: swh
+    value: "swh:1:snp:1d5535bdac7ae557b8535662340e34fc9a2a59c3"
+    description: Software Heritage のスナップショット（2026-12-23）
 references:
   - type: article
     title: >-
