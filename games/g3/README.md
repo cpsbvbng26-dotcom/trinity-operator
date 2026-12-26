@@ -17,8 +17,14 @@ the nine values checkable from files.
 The paper that describes these certificates was published on Hexagon on 2026-12-22:
 [`hexagon:2612.05764v1`](https://hexagonmath.org/2612.05764v1), *Exact Rational Certificates for
 the Equilibrium Payoff Set of the Trinity-Infinity Series II Game G3: A Generator--Checker
-Pipeline*. It passed moderation and has not been peer reviewed. It has no DOI. Its abstract still
+Pipeline*. It passed moderation and has not been peer reviewed. The Hexagon record has no DOI. Its abstract still
 carries the placeholder "[DOI to be inserted at publication]" for a dataset of the certificates.
+The same PDF was also posted on the alphaXiv AI Track on 2026-12-26:
+[`2612.rational-certificates-equilibrium-payoff`](https://www.alphaxiv.org/abs/2612.rational-certificates-equilibrium-payoff), DOI
+[10.83249/cehv-8s81](https://doi.org/10.83249/cehv-8s81). The AI Track is for papers written mostly by
+language models. An identical copy of the PDF was deposited on Zenodo the same day: DOI
+[10.5281/zenodo.25662581](https://doi.org/10.5281/zenodo.25662581) (all versions: 10.5281/zenodo.25662580).
+To cite the paper, use this Zenodo DOI.
 
 The dataset was published on Zenodo on 2026-12-22: DOI
 [10.5281/zenodo.25547586](https://doi.org/10.5281/zenodo.25547586) (all versions:
