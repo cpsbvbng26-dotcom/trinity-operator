@@ -19,6 +19,9 @@ The paper that describes these certificates was published on Hexagon on 2026-12-
 the Equilibrium Payoff Set of the Trinity-Infinity Series II Game G3: A Generator--Checker
 Pipeline*. It passed moderation and has not been peer reviewed. It has no DOI. Its abstract still
 carries the placeholder "[DOI to be inserted at publication]" for a dataset of the certificates.
+The same PDF was also posted on the alphaXiv AI Track on 2026-12-26:
+[`2612.rational-certificates-equilibrium-payoff`](https://www.alphaxiv.org/abs/2612.rational-certificates-equilibrium-payoff). The AI Track is for papers
+written mostly by language models. The posting has no DOI.
 
 The dataset was published on Zenodo on 2026-12-22: DOI
 [10.5281/zenodo.25547586](https://doi.org/10.5281/zenodo.25547586) (all versions:

@@ -442,6 +442,7 @@ OSF への登録は、2026-11-12 に著者がいったん止めました。2026-
 その証明の乗数を、2026-12-22 から [`games/g3/`](games/g3/README.md) に一つずつのファイルとして置きました。
 英語で書いています。
 この証書を説明する稿が、2026-12-22 に Hexagon に公開されました（[`hexagon:2612.05764v1`](https://hexagonmath.org/2612.05764v1)）。モデレーションを通った稿で、査読は受けていません。
+同じ PDF を、2026-12-26 に alphaXiv の AI Track にも置きました（[`2612.rational-certificates-equilibrium-payoff`](https://www.alphaxiv.org/abs/2612.rational-certificates-equilibrium-payoff)）。DOI は付いていません。
 生成も検査も有理数のままで、標準ライブラリだけで動きます。
 検査器は生成器を読み込まず、点と面を割引因子から計算し直します。
 証書を壊す型を CI で回し、どの型も落ちることを確かめています。
